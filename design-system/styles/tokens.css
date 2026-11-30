@@ -12,3 +12,6 @@
  --line-body:1.5; --line-label:1.4; --line-display:1; --line-heading:1.1; --line-panel:1.2;
  --track-height:6px; --thumb-width:20px; --thumb-height:28px;
 }
+
+/* Homepage preview accent. */
+:root {--color-sour-apple:#C4EC1C}

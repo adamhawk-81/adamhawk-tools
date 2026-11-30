@@ -1,161 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#438691"><title>Taper Forging Calculator | Adam Hawk Tools</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#263338;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}header{border-bottom:3px solid #438691;background:#fff}.header-inner{max-width:1320px;margin:auto;padding:21px clamp(20px,5vw,75px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.brand{text-decoration:none;font-weight:800;font-size:19px;letter-spacing:.07em;line-height:1.25}.brand small{display:block;letter-spacing:.14em;color:#62767c;font-size:10px;font-weight:600;margin-top:4px}.topnav{display:flex;align-items:center;gap:23px}.topnav a{font-weight:650;text-decoration:none;font-size:13px;color:#3d5055}.topnav a:hover{color:#438691}main{max-width:1320px;padding:31px clamp(20px,5vw,75px) 70px;margin:0 auto}.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:800;color:#438691;margin:0 0 10px}h1{font-size:clamp(31px,4vw,46px);letter-spacing:-.045em;line-height:1.1;margin:0;font-weight:800}h1 span{color:#438691}.intro{color:#62767c;font-size:14px;margin:11px 0 24px}.workspace{border:1px solid #c8d9dc;border-radius:26px 26px 0 0;overflow:hidden;background:#edf2f1}.tabbar{display:flex;gap:0;padding:0 20px;border-bottom:1px solid #c9d8d9;background:#edf2f1;align-items:stretch}.tab{border:0;border-bottom:2px solid transparent;background:transparent;color:#66797c;font-weight:750;font-size:14px;padding:16px 26px;margin-bottom:-1px}.tab[aria-selected="true"]{color:#315e66;border-bottom:2px solid #438691;background:#edf2f1}.tab:focus-visible,.view-action:focus-visible{outline:2px solid #438691;outline-offset:-4px}.view-actions{margin-left:auto;display:flex;align-items:center;gap:7px}.view-action{border:1px solid #b8cace;background:#f7faf9;color:#3a5b61;border-radius:4px;padding:7px 10px;font-size:12px;font-weight:700}.view-action:hover{border-color:#438691}.viewport{background:#172126;position:relative;min-height:390px}.pane[hidden]{display:none!important}.pane{min-height:390px}.twod-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#385056}.view2d{background:#172126;padding:15px 20px 10px;min-width:0}.view2d.cross{grid-column:1 / -1;border-top:1px solid #354c52}.pane-label{display:flex;justify-content:space-between;gap:8px;color:#d7e6e7;font-size:12px;font-weight:800;letter-spacing:.035em}.pane-label small{font-weight:500;color:#9bb1b6;letter-spacing:0}.view2d svg{width:100%;height:160px;display:block;margin-top:8px}.view2d.cross svg{height:126px}.view2d svg text{font-family:inherit;fill:#b9d0d4;font-size:12px}.shape{fill:#438691;stroke:#b7d9db;stroke-width:1.6}.centerline{stroke:#8da9af;stroke-dasharray:6 6;stroke-width:1}.three-pane{position:relative;height:420px;background:#172126}.three-pane svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}.three-pane svg:active{cursor:grabbing}.orbit-help{position:absolute;bottom:14px;left:18px;color:#a7bdc2;background:#172126df;font-size:12px;pointer-events:none}.orientation{position:absolute;right:17px;top:15px;color:#b5cbd0;font-size:11px;pointer-events:none}.mini-toolbar{position:absolute;bottom:13px;right:13px;display:flex;gap:5px}.mini-toolbar button{padding:7px 11px;background:#263a40;border:1px solid #597077;color:#e8f1f1;border-radius:4px;font-weight:750}.mini-toolbar button:hover{background:#438691}.readouts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:#ecf2f1;border-top:4px solid #438691}.readout{padding:15px 16px;border-right:1px solid #d1dfe0;min-width:0}.readout:last-child{border:0}.readout span{display:block;color:#61777b;font-size:11px;line-height:1.35;min-height:29px}.readout strong{display:block;font-size:clamp(15px,1.8vw,21px);letter-spacing:-.02em;color:#263b40;margin-top:4px;white-space:nowrap}.readout.primary{background:#e3eeee}.readout.primary strong{color:#367b87}.warning{color:#a34e20;min-height:0;margin:0;font-size:13px}.warning:not(:empty){padding:10px 16px;background:#fff3ea}.controls{margin-top:18px;border:1px solid #c8d9dc;border-radius:24px 24px 0 0;background:#f8fbfa;padding:21px 22px 17px}.controls-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.controls h2{font-size:17px;margin:0;font-weight:800;letter-spacing:-.02em}.reset{background:#fff;border:1px solid #b7cacd;padding:7px 13px;border-radius:4px;color:#366b75;font-size:12px;font-weight:750}.reset:hover{background:#e6f0f0}.control-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 22px}.field{min-width:0}.field label{display:block;font-size:12px;font-weight:700;color:#42585d;margin-bottom:7px}.pair{display:flex;align-items:center;gap:9px}.pair input[type=range]{min-width:0;flex:1;accent-color:#438691;height:18px}.pair input[type=number]{width:73px;min-width:0;padding:6px 5px;border:1px solid #c4d3d5;background:#fff;border-radius:4px;text-align:right;font-size:13px}.field select{width:100%;padding:7px 8px;border:1px solid #c4d3d5;border-radius:4px;background:white;font-size:13px;color:#263338}.control-footer{font-size:12px;color:#73868a;margin:14px 0 0}footer{background:#fff;border-top:4px solid #293d43;padding:22px 25px;color:#687a80;font-size:12px}.foot-inner{max-width:1164px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer a{color:#438691;text-decoration:none} @media(max-width:1050px){.readouts{grid-template-columns:repeat(3,minmax(0,1fr))}.readout:nth-child(3){border-right:0}.readout:nth-child(-n+3){border-bottom:1px solid #d1dfe0}.control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){.header-inner{padding:18px 20px}.topnav{gap:13px}.tabbar{padding:0 7px}.tab{padding:14px 16px;font-size:13px}.view-actions{display:none}.twod-grid{grid-template-columns:1fr}.view2d.cross{grid-column:auto}.view2d{border-top:1px solid #385056;padding:14px 14px 8px}.view2d:first-child{border-top:0}.view2d svg{height:145px}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.readout:nth-child(3){border-right:1px solid #d1dfe0}.readout:nth-child(even){border-right:0}.readout:nth-child(-n+4){border-bottom:1px solid #d1dfe0}.control-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.controls{padding:18px 15px}.three-pane{height:370px}.orbit-help{max-width:65%;font-size:11px}.readout{padding:12px}}@media(max-width:410px){.control-grid{grid-template-columns:1fr}.readout strong{font-size:17px}.workspace,.controls{border-radius:19px 19px 0 0}}
-
-/* Tabbed Studio V2.1: one connected instrument surface; Nazel curvature reserved for outer shell. */
-.studio-shell{border:1px solid #c8d9dc;border-radius:27px 27px 0 0;overflow:hidden;background:#f8fbfa}
-.workspace{border:0;border-radius:0;overflow:visible;background:#edf2f1}
-.tabbar{position:relative;display:flex;align-items:stretch;gap:0;padding:0;background:#edf2f1;border-bottom:0;min-height:67px}
-.tab{position:relative;display:flex;align-items:center;justify-content:center;padding:12px 24px 15px;border:1px solid transparent;border-bottom:0;border-radius:13px 13px 0 0;margin:0;background:transparent;color:#708287;font-size:14px;font-weight:750;letter-spacing:.005em;transition:color .15s,background-color .15s}
-.tab:hover:not([aria-selected="true"]){color:#315e66;background:#e5edec}
-.tab[aria-selected="true"]{color:#2c626d;background:#f8fbfa;border:1px solid #c8d9dc;border-bottom:0;box-shadow:none;z-index:1}
-/* The active tab meets a matching bridge surface, with no accent underline. */
-.tabbar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#c8d9dc;z-index:0}
-.tab[aria-selected="true"]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#f8fbfa;z-index:2}
-.view-actions{padding:0 8px 10px 0}
-/* Transition between the selected tab and the dark drawing canvas. */
-.viewport{border-top:9px solid #f8fbfa}
-.controls{margin:0;border:0;border-top:1px solid #c8d9dc;border-radius:0;background:#f8fbfa;padding:22px 24px 23px}
-.controls-head{margin-bottom:17px}
-.readouts{border-top:3px solid #438691}
-.readout.primary{background:#e3eeee}
-@media(max-width:680px){.tabbar{padding:0;min-height:58px}.tab{padding:11px 19px 13px;font-size:13px}.controls{padding:20px 16px 22px}}
-@media(max-width:410px){.studio-shell{border-radius:19px 19px 0 0}.workspace,.controls{border-radius:0}}
-
-/* V2.8 — one continuous, vertically aligned orthographic drawing row. */
-.twod-grid{display:grid;grid-template-columns:minmax(135px,1fr) minmax(0,3.4fr) minmax(135px,1fr);gap:0;background:#172126;align-items:stretch}
-.view2d{padding:18px 17px 13px;background:#172126;min-width:0;box-sizing:border-box}
-.view2d.cross-start{grid-column:1;grid-row:1}
-.view2d.side-view{grid-column:2;grid-row:1;border-left:1px solid #354c52;border-right:1px solid #354c52}
-.view2d.cross-tip{grid-column:3;grid-row:1}
-.view2d.cross{border-top:0;text-align:center}
-/* Equal-height label blocks and equal-height SVGs keep all drawing centerlines coincident. */
-.view2d .pane-label{height:45px;min-height:45px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:1px;text-align:center;white-space:normal}
-.view2d .pane-label .label-title{font-weight:800;font-size:12px;letter-spacing:.06em;line-height:1.4;color:#d7e6e7}
-.view2d .pane-label small{font-weight:450;font-size:12px;letter-spacing:0;line-height:1.35;color:#9bb1b6}
-.view2d svg,.view2d.cross svg,.view2d.side-view svg{display:block;width:100%;height:176px;min-height:176px;max-height:none;max-width:none;margin:0 auto;aspect-ratio:auto}
-/* Preserve the approved connected Nazel-inspired tab curves. */
-.tabbar{border-radius:26px 26px 0 0;overflow:hidden}
-.tab{border-radius:15px 15px 0 0;border-right:1px solid #c8d9dc;border-top:1px solid #c8d9dc;border-left:1px solid #c8d9dc;margin:0 -1px 0 0}
-.tab:first-child{border-top-left-radius:26px;border-left:0}
-.tab[aria-selected="true"]{border-bottom:0;background:#f8fbfa;color:#2c626d;z-index:1}
-.tab[aria-selected="true"]:after{display:none}
-@media(max-width:820px){
- .twod-grid{grid-template-columns:minmax(105px,1fr) minmax(0,2.8fr) minmax(105px,1fr)}
- .view2d{padding:14px 9px 11px}
- .view2d .pane-label .label-title{font-size:10px}
- .view2d .pane-label small{font-size:11px}
-}
-@media(max-width:620px){
- .twod-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
- .view2d.side-view{grid-column:1/-1;grid-row:1;border-left:0;border-right:0;border-bottom:1px solid #354c52}
- .view2d.cross-start{grid-column:1;grid-row:2;border-right:1px solid #354c52}
- .view2d.cross-tip{grid-column:2;grid-row:2}
- .view2d svg,.view2d.cross svg,.view2d.side-view svg{height:176px;min-height:176px}
-}
-@media(max-width:410px){.tabbar{border-radius:19px 19px 0 0}.tab:first-child{border-top-left-radius:19px}}
-
-/* V2.10: flexible orthographic columns keep cross sections inside the frame. */
-.view2d.cross{overflow:hidden}
-.view2d svg,.view2d.cross svg{max-width:100%;overflow:visible}
-@media(max-width:620px){.twod-grid{grid-template-columns:1fr 1fr}}
-
-/* V2.11: original untapered stock, coordinated with the orthographic drawings. */
-.stock-preview{background:#172126;border-bottom:1px solid #354c52;padding:16px 24px 9px;min-width:0}
-.stock-preview .pane-label{display:flex;align-items:baseline;gap:16px;justify-content:space-between;height:auto;min-height:0;text-align:left}
-.stock-preview .pane-label .label-title{font-weight:800;font-size:12px;letter-spacing:.06em;color:#d7e6e7}
-.stock-preview .pane-label small{color:#9bb1b6;font-size:12px;font-weight:450;letter-spacing:0}
-.stock-preview svg{display:block;width:100%;height:160px;margin:2px 0 0;overflow:visible}
-.stock-preview svg text{fill:#b9d0d4;font:12px "Helvetica Neue",Helvetica,Arial,sans-serif}
-@media(max-width:620px){.stock-preview{padding:14px 14px 6px}.stock-preview svg{height:156px}.stock-preview .pane-label{flex-wrap:wrap;gap:4px 12px}}
-
-/* V2.12 — connected dark active tab, no pale spacer above the viewport. */
-.tabbar{border-bottom:1px solid #354c52;min-height:57px}
-.tab{border-color:#c8d9dc;border-bottom:0;padding:11px 22px 12px}
-.tab[aria-selected="true"]{background:#172126!important;color:#e0eeef!important;border-color:#354c52!important;border-bottom:0!important}
-.tab[aria-selected="true"]:after{content:""!important;display:block!important;position:absolute;bottom:-2px;left:0;right:0;height:3px;background:#172126!important;z-index:3}
-.viewport{border-top:0!important}
-.stock-preview{padding-top:12px}
-.draft-dims .dimension{stroke:#b4cbd0;stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
-.draft-dims .dim-extension{stroke:#78969d;stroke-width:.8;fill:none;vector-effect:non-scaling-stroke}
-.draft-dims .dim-arrow{stroke:#b4cbd0;stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
-.draft-dims .dim-text{fill:#d7e6e7;font-size:11px;font-weight:500;letter-spacing:.01em;paint-order:stroke;stroke:#172126;stroke-width:3px;stroke-linejoin:round}
-@media(max-width:620px){.tabbar{min-height:54px}.tab{padding:11px 16px 12px}}
-/* Both length dimensions are available; the last edited drives the other. */
-#ft-f-row[hidden],#ft-s-row[hidden]{display:block!important}
-.field.length-derived label::after{content:" · calculated";color:#70868a;font-weight:500;font-size:11px}
-.field.length-derived input[type=number]{background:#edf5f4;border-color:#9fc5c9}
-
-
-/* V2.16 — more vertical breathing room, without changing dimensional scale. */
-.stock-preview{padding-top:19px;padding-bottom:15px}
-.stock-preview svg{height:205px}
-.view2d{padding-top:24px;padding-bottom:19px}
-.view2d svg,.view2d.cross svg,.view2d.side-view svg{height:232px;min-height:232px}
-@media(max-width:620px){
- .stock-preview{padding-top:17px;padding-bottom:12px}
- .stock-preview svg{height:205px}
- .view2d{padding-top:19px;padding-bottom:14px}
- .view2d svg,.view2d.cross svg,.view2d.side-view svg{height:232px;min-height:232px}
-}
-
-/* V2.18 — Increase breathing room at the right edge of the tab header. */
-.tabbar .view-actions{
-  padding-right: 36px;
-}
-
-
-/* V2.21 — original stock cross-section paired with the untapered elevation. */
-.original-stock-grid{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:stretch;margin-top:12px;gap:0}
-.original-cross,.original-elevation{min-width:0;overflow:hidden}
-.original-cross{border-right:1px solid #354c52;padding-right:14px;margin-right:18px}
-.original-elevation{padding-left:6px}
-.stock-subhead{font-size:11px;font-weight:700;letter-spacing:.06em;color:#9bb1b6;text-align:center;margin:0 0 2px}
-.original-stock-grid svg{height:205px!important;min-height:205px;width:100%;margin:0}
-@media(max-width:620px){
- .original-stock-grid{grid-template-columns:minmax(0,1fr);gap:14px}
- .original-cross{border-right:0;border-bottom:1px solid #354c52;padding:0 0 12px;margin:0}
- .original-elevation{padding-left:0}
-}
-/* V2.23: clearer dimensional terminology and input/output selection. */
-#ft-mode{font-size:12px;letter-spacing:-.01em}
-
-
-/* V2.26: original stock cross-section controls, synchronized with taper start */
-.stock-cross-controls{border-top:1px solid #d1dfe0;margin-top:22px;padding-top:17px}
-.stock-cross-heading{font-size:12px;letter-spacing:.075em;font-weight:800;color:#315e66;margin-bottom:13px}
-.stock-cross-heading span{font-weight:500;letter-spacing:0;color:#71868a;margin-left:9px}
-.stock-cross-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 22px}
-@media(max-width:1050px){.stock-cross-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:680px){.stock-cross-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:410px){.stock-cross-grid{grid-template-columns:1fr}.stock-cross-heading span{display:block;margin:3px 0 0}}
-
-/* V2.28 — inset taper-view vertical dividers to match original-stock divider. */
-@media (min-width:621px){
- .twod-grid .view2d.side-view{position:relative;border-left:0;border-right:0}
- .twod-grid .view2d.side-view::before,
- .twod-grid .view2d.side-view::after{content:"";position:absolute;top:24px;bottom:24px;width:1px;background:#354c52;pointer-events:none}
- .twod-grid .view2d.side-view::before{left:0}
- .twod-grid .view2d.side-view::after{right:0}
-}
-
-/* V2.29 — Continuous live-geometry canvas, without tab navigation. */
-.geometry-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 30px;background:#edf2f1;border-bottom:1px solid #c8d9dc;color:#315e66}
-.geometry-heading strong{font-size:15px;letter-spacing:.09em;font-weight:800}
-.geometry-heading span{font-size:12px;color:#71868a}
-.viewport{border-top:0;min-height:0}
-.pane{min-height:0}
-.model-panel{display:block!important;border-top:1px solid #354c52;background:#172126}
-.model-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#d7e6e7;padding:20px 28px 0;font-size:13px;letter-spacing:.055em}
-.model-heading strong{font-weight:800}
-.model-heading span{color:#9bb1b6;font-size:12px;font-weight:500;letter-spacing:0}
-.three-pane{height:365px}
-.orbit-help{left:26px;bottom:16px}
-@media(max-width:680px){.geometry-heading{padding:16px 19px}.geometry-heading span{display:none}.model-heading{padding:18px 16px 0}.three-pane{height:310px}.orbit-help{left:14px;bottom:14px}}
-</style></head><body><header><div class="header-inner"><a href="/" class="brand">ADAM HAWK TOOLS<small>DESIGN & FABRICATION TOOLS</small></a><nav class="topnav"><a href="/">← All Tools</a><a href="https://www.adamhawk.com" target="_blank" rel="noopener">Artist Website ↗</a><a href="https://www.instagram.com/adamhawk_/" target="_blank" rel="noopener" aria-label="Instagram">Instagram ↗</a></nav></div></header>
-<main id="forging-taper-tool"><p class="eyebrow">FORGING CALCULATORS / TAPER GEOMETRY</p><h1>Taper Forging <span>Calculator</span></h1><p class="intro">Calculate stock required for square, rectangular, and wedge-shaped tapers. Dimensions in inches.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFFFFF"><title>Taper Forging Calculator | Adam Hawk Tools</title>
+<link rel="stylesheet" href="../design-system/styles/tokens.css?v=wordmark-6"><link rel="stylesheet" href="../design-system/styles/components.css?v=wordmark-6"><link rel="stylesheet" href="../design-system/styles/taper-geometry.css"></head><body class="ah-shell" data-taper><a class="ah-skip" href="#main">Skip to content</a><header class="ah-header"><div class="ah-container"><a class="ah-brand" href="/">ADAM HAWK <span class="ah-brand-tools">TOOLS</span></a><nav class="ah-nav" aria-label="Main"><a href="/">← All Tools</a><a href="https://www.adamhawk.com">Artist Website</a><a href="https://www.instagram.com/adamhawk_/">Instagram</a></nav></div></header>
+<main class="ah-container" id="forging-taper-tool" tabindex="-1"><p class="ah-meta">FORGING CALCULATORS / TAPER GEOMETRY</p><h1 id="main" tabindex="-1">Taper Forging <span>Calculator</span></h1><p class="intro">Calculate stock required for square, rectangular, and wedge-shaped tapers. Dimensions in inches.</p>
 <div class="studio-shell"><section class="workspace" aria-label="Taper visualization and calculations"><div class="geometry-heading"><strong>LIVE GEOMETRY</strong><span>Original stock · Taper geometry · 3D model</span></div>
-<div class="viewport"><div class="pane" id="ft-panel-2d" aria-label="2D technical drawings">
+<div class="viewport" data-geometry><div class="pane" id="ft-panel-2d" aria-label="2D technical drawings">
 <div class="stock-preview" aria-label="Original stock before tapering">
  <div class="pane-label"><span class="label-title">ORIGINAL STOCK</span><small>Untapered bar · Theoretical length before forging</small></div>
  <div class="original-stock-grid">
@@ -176,25 +23,25 @@
 </div></div>
 <div class="pane model-panel" id="ft-panel-3d" aria-label="Interactive 3D taper"><div class="model-heading"><strong>3D MODEL</strong><span>Drag to orbit · Scroll to zoom</span></div><div class="three-pane"><svg id="ft-3d" viewBox="0 0 900 360" tabindex="0" role="img" aria-label="Rotatable three-dimensional taper with horizontal drag to turn, vertical drag to tilt and scroll to zoom"><g id="ft-3d-faces"></g></svg><div class="orientation">3D • ORTHOGRAPHIC</div><div class="orbit-help">Drag left/right to turn · Up/down to tilt · Scroll to zoom</div><div class="mini-toolbar"><button type="button" id="ft-zoom-out" aria-label="Zoom out">−</button><button type="button" id="ft-zoom-in" aria-label="Zoom in">+</button><button type="button" id="ft-view-reset">Reset view</button></div></div></div></div>
 <div class="readouts" aria-label="Calculated results"><div class="readout primary"><span>Stock to prepare<br>(with allowance)</span><strong id="ft-required">—</strong></div><div class="readout"><span>Original stock<br>length</span><strong id="ft-original">—</strong></div><div class="readout"><span>Finished taper<br>length</span><strong id="ft-length">—</strong></div><div class="readout"><span>Finished taper<br>volume</span><strong id="ft-volume">—</strong></div><div class="readout"><span>Starting cross-section<br>area</span><strong id="ft-area">—</strong></div><div class="readout"><span>Length increase<br>factor</span><strong id="ft-factor">—</strong></div></div><p id="ft-warning" class="warning" role="status"></p></section>
-<section class="controls" aria-label="Taper dimensions"><div class="controls-head"><h2>Dimensions &amp; stock settings</h2><button class="reset" id="ft-reset" type="button">Reset calculator</button></div><div class="control-grid">
-<div class="field"><label for="ft-w">Taper start — width (in)</label><div class="pair"><input id="ft-w-r" aria-label="Starting width slider" type="range" min=".125" max="4" step=".025" value="1"><input id="ft-w" type="number" min=".001" step=".025" value="1"></div></div>
-<div class="field"><label for="ft-h">Taper start — thickness (in)</label><div class="pair"><input id="ft-h-r" aria-label="Starting thickness slider" type="range" min=".125" max="4" step=".025" value="1"><input id="ft-h" type="number" min=".001" step=".025" value="1"></div></div>
-<div class="field"><label for="ft-tw">Taper end — width (in)</label><div class="pair"><input id="ft-tw-r" aria-label="Tip width slider" type="range" min="0" max="4" step=".025" value=".25"><input id="ft-tw" type="number" min="0" step=".025" value=".25"></div></div>
-<div class="field"><label for="ft-th">Taper end — thickness (in)</label><div class="pair"><input id="ft-th-r" aria-label="Tip thickness slider" type="range" min="0" max="4" step=".025" value=".25"><input id="ft-th" type="number" min="0" step=".025" value=".25"></div></div>
+<section class="controls" aria-label="Taper dimensions"><div class="controls-head"><h2>Dimensions &amp; stock settings</h2><button class="ah-button ah-secondary" id="ft-reset" type="button">Reset calculator</button></div><div class="control-grid">
+<div class="field"><label for="ft-w">Taper start — width (in)</label><div class="pair"><span class="ah-range"><span class="ah-range-track" aria-hidden="true"><span class="ah-range-fill"></span></span><input id="ft-w-r" aria-label="Starting width slider" type="range" min=".125" max="4" step=".025" value="1"></span><input id="ft-w" type="number" min=".001" step=".025" value="1"></div></div>
+<div class="field"><label for="ft-h">Taper start — thickness (in)</label><div class="pair"><span class="ah-range"><span class="ah-range-track" aria-hidden="true"><span class="ah-range-fill"></span></span><input id="ft-h-r" aria-label="Starting thickness slider" type="range" min=".125" max="4" step=".025" value="1"></span><input id="ft-h" type="number" min=".001" step=".025" value="1"></div></div>
+<div class="field"><label for="ft-tw">Taper end — width (in)</label><div class="pair"><span class="ah-range"><span class="ah-range-track" aria-hidden="true"><span class="ah-range-fill"></span></span><input id="ft-tw-r" aria-label="Tip width slider" type="range" min="0" max="4" step=".025" value=".25"></span><input id="ft-tw" type="number" min="0" step=".025" value=".25"></div></div>
+<div class="field"><label for="ft-th">Taper end — thickness (in)</label><div class="pair"><span class="ah-range"><span class="ah-range-track" aria-hidden="true"><span class="ah-range-fill"></span></span><input id="ft-th-r" aria-label="Tip thickness slider" type="range" min="0" max="4" step=".025" value=".25"></span><input id="ft-th" type="number" min="0" step=".025" value=".25"></div></div>
 
-<div class="field" id="ft-f-row"><label for="ft-f">Finished taper length (in)</label><div class="pair"><input id="ft-f-r" aria-label="Finished taper length slider" type="range" min=".25" max="36" step=".25" value="6"><input id="ft-f" type="number" min=".001" step=".25" value="6"></div></div>
+<div class="field" id="ft-f-row"><label for="ft-f">Finished taper length (in)</label><div class="pair"><span class="ah-range"><span class="ah-range-track" aria-hidden="true"><span class="ah-range-fill"></span></span><input id="ft-f-r" aria-label="Finished taper length slider" type="range" min=".25" max="36" step=".25" value="6"></span><input id="ft-f" type="number" min=".001" step=".25" value="6"></div></div>
 
-<div class="field"><label for="ft-a">Stock allowance (%)</label><div class="pair"><input id="ft-a-r" aria-label="Extra allowance slider" type="range" min="0" max="30" step="1" value="5"><input id="ft-a" type="number" min="0" step="1" value="5"></div></div>
+<div class="field"><label for="ft-a">Stock allowance (%)</label><div class="pair"><span class="ah-range"><span class="ah-range-track" aria-hidden="true"><span class="ah-range-fill"></span></span><input id="ft-a-r" aria-label="Extra allowance slider" type="range" min="0" max="30" step="1" value="5"></span><input id="ft-a" type="number" min="0" step="1" value="5"></div></div>
 </div>
 <div class="stock-cross-controls" aria-label="Original stock cross section dimensions">
  <div class="stock-cross-heading">ORIGINAL STOCK <span>Cross Section · linked to Taper Start</span></div>
  <div class="stock-cross-grid">
-  <div class="field"><label for="ft-ow">Original stock — width (in)</label><div class="pair"><input id="ft-ow-r" aria-label="Original stock cross-section width slider" type="range" min=".125" max="4" step=".025" value="1"><input id="ft-ow" aria-label="Original stock cross-section width" type="number" min=".001" step=".025" value="1"></div></div>
-  <div class="field"><label for="ft-oh">Original stock — thickness (in)</label><div class="pair"><input id="ft-oh-r" aria-label="Original stock cross-section thickness slider" type="range" min=".125" max="4" step=".025" value="1"><input id="ft-oh" aria-label="Original stock cross-section thickness" type="number" min=".001" step=".025" value="1"></div></div>
-  <div class="field" id="ft-s-row"><label for="ft-s">Original stock length (in)</label><div class="pair"><input id="ft-s-r" aria-label="Original stock length slider" type="range" min=".25" max="24" step=".25" value="3"><input id="ft-s" type="number" min=".001" step=".25" value="3"></div></div>
+  <div class="field"><label for="ft-ow">Original stock — width (in)</label><div class="pair"><span class="ah-range"><span class="ah-range-track" aria-hidden="true"><span class="ah-range-fill"></span></span><input id="ft-ow-r" aria-label="Original stock cross-section width slider" type="range" min=".125" max="4" step=".025" value="1"></span><input id="ft-ow" aria-label="Original stock cross-section width" type="number" min=".001" step=".025" value="1"></div></div>
+  <div class="field"><label for="ft-oh">Original stock — thickness (in)</label><div class="pair"><span class="ah-range"><span class="ah-range-track" aria-hidden="true"><span class="ah-range-fill"></span></span><input id="ft-oh-r" aria-label="Original stock cross-section thickness slider" type="range" min=".125" max="4" step=".025" value="1"></span><input id="ft-oh" aria-label="Original stock cross-section thickness" type="number" min=".001" step=".025" value="1"></div></div>
+  <div class="field" id="ft-s-row"><label for="ft-s">Original stock length (in)</label><div class="pair"><span class="ah-range"><span class="ah-range-track" aria-hidden="true"><span class="ah-range-fill"></span></span><input id="ft-s-r" aria-label="Original stock length slider" type="range" min=".25" max="24" step=".25" value="3"></span><input id="ft-s" type="number" min=".001" step=".25" value="3"></div></div>
  </div>
 <p class="control-footer">Adjust either length. The other length updates automatically using conservation of volume. For a wedge taper, keep one tip dimension equal to the corresponding starting dimension. Calculations assume linear taper geometry and conservation of volume; the allowance is applied to the theoretical stock length.</p></section></div>
-</main><footer><div class="foot-inner"><span>© <span id="year"></span> Adam Hawk · Design &amp; Fabrication Tools</span><span><a href="https://www.adamhawk.com" target="_blank" rel="noopener">Artist Website</a> · <a href="https://www.instagram.com/adamhawk_/" target="_blank" rel="noopener">Instagram</a> · <a href="/">← All Tools</a></span></div></footer>
+</main><footer class="ah-footer"><div class="foot-inner"><span>© <span id="year"></span> Adam Hawk · Design &amp; Fabrication Tools</span><span><a href="https://www.adamhawk.com" target="_blank" rel="noopener">Artist Website</a> · <a href="https://www.instagram.com/adamhawk_/" target="_blank" rel="noopener">Instagram</a> · <a href="/">← All Tools</a></span></div></footer>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById('ft-'+id);const number=id=>Number.parseFloat($(id).value);const inch=x=>x.toFixed(3)+'"';const defaults={w:1,h:1,tw:.25,th:.25,f:6,s:3,a:5};const svgNS='http://www.w3.org/2000/svg';
@@ -395,7 +242,7 @@ if(typeof ResizeObserver!=='undefined'){
 let model=null,az=-1.34,el=.32,zoom=1,drag=null;
 // A stable turntable orbit: world Z is up; horizontal drag changes azimuth, vertical drag changes elevation.
 function project(p){const [x,y,z]=p,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);const horizontal=-sa*x+ca*y;const depth=ca*x+sa*y;return [horizontal,-(ce*z-se*depth),ce*depth+se*z]}
-function render3D(){const group=$('3d-faces');group.replaceChildren();if(!model)return;const [L,W,H,TW,TH]=model;const v=[[-L/2,-W/2,-H/2],[-L/2,W/2,-H/2],[-L/2,W/2,H/2],[-L/2,-W/2,H/2],[L/2,-TW/2,-TH/2],[L/2,TW/2,-TH/2],[L/2,TW/2,TH/2],[L/2,-TW/2,TH/2]];const projected=v.map(project);const ex=Math.max(...projected.map(p=>Math.abs(p[0])),.01),ey=Math.max(...projected.map(p=>Math.abs(p[1])),.01);const s=Math.min(390/ex,137/ey)*zoom;const faces=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]],colors=['#315f68','#86b9c0','#294e57','#83b4bb','#438691','#5799a4'];faces.map((f,i)=>({f,i,depth:f.reduce((a,k)=>a+projected[k][2],0)/4})).sort((a,b)=>a.depth-b.depth).forEach(({f,i})=>{const p=document.createElementNS(svgNS,'polygon');p.setAttribute('points',f.map(k=>`${450+projected[k][0]*s},${180+projected[k][1]*s}`).join(' '));p.setAttribute('fill',colors[i]);p.setAttribute('stroke','#b9d9dc');p.setAttribute('stroke-width','1.5');p.setAttribute('stroke-linejoin','round');group.appendChild(p)})}
+function render3D(){const group=$('3d-faces');group.replaceChildren();if(!model)return;const [L,W,H,TW,TH]=model;const v=[[-L/2,-W/2,-H/2],[-L/2,W/2,-H/2],[-L/2,W/2,H/2],[-L/2,-W/2,H/2],[L/2,-TW/2,-TH/2],[L/2,TW/2,-TH/2],[L/2,TW/2,TH/2],[L/2,-TW/2,TH/2]];const projected=v.map(project);const ex=Math.max(...projected.map(p=>Math.abs(p[0])),.01),ey=Math.max(...projected.map(p=>Math.abs(p[1])),.01);const s=Math.min(390/ex,137/ey)*zoom;const faces=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]],colors=['#777777','#D4D4D4','#666666','#C8C8C8','#B8B8B8','#A0A0A0'];faces.map((f,i)=>({f,i,depth:f.reduce((a,k)=>a+projected[k][2],0)/4})).sort((a,b)=>a.depth-b.depth).forEach(({f,i})=>{const p=document.createElementNS(svgNS,'polygon');p.setAttribute('points',f.map(k=>`${450+projected[k][0]*s},${180+projected[k][1]*s}`).join(' '));p.setAttribute('fill',colors[i]);p.setAttribute('stroke','#242424');p.setAttribute('stroke-width','1.5');p.setAttribute('stroke-linejoin','round');group.appendChild(p)})}
 function changeZoom(f){zoom=Math.max(.45,Math.min(3.5,zoom*f));render3D()}
 function resetView(){az=-1.34;el=.32;zoom=1;render3D()}
 const v3=$('3d');v3.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};v3.setPointerCapture(e.pointerId)});v3.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;az-=dx*.008;el=Math.max(-1.48,Math.min(1.48,el+dy*.008));drag.x=e.clientX;drag.y=e.clientY;render3D()});for(const evt of ['pointerup','pointercancel','lostpointercapture'])v3.addEventListener(evt,()=>drag=null);v3.addEventListener('wheel',e=>{e.preventDefault();changeZoom(Math.exp(-e.deltaY*.001))},{passive:false});v3.addEventListener('keydown',e=>{const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','0'].includes(k))return;e.preventDefault();if(k==='0')resetView();else if(k==='+'||k==='=')changeZoom(1.15);else if(k==='-')changeZoom(1/1.15);else{az+=(k==='ArrowLeft'?.13:k==='ArrowRight'?-.13:0);el=Math.max(-1.48,Math.min(1.48,el+(k==='ArrowDown'?.13:k==='ArrowUp'?-.13:0)));render3D()}});$('zoom-in').addEventListener('click',()=>changeZoom(1.15));$('zoom-out').addEventListener('click',()=>changeZoom(1/1.15));$('view-reset').addEventListener('click',resetView);
@@ -411,5 +258,22 @@ $('s-row').classList.toggle('length-derived',finishedMode);
 $('required').textContent=inch(prepare);$('original').textContent=inch(originalLength);$('length').textContent=inch(L);$('volume').textContent=volume.toFixed(3)+' in³';$('area').textContent=originalArea.toFixed(3)+' in²';$('factor').textContent=(1/stockRatio).toFixed(3)+'×';
 current2D=[W,H,TW,TH,L,originalLength];redraw2D();model=[L,W,H,TW,TH];render3D()}
 syncStockCross();calculate();document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script><script>
+(() => {
+  const sliders = [...document.querySelectorAll('.ah-range input')];
+  function updateTracks() {
+    for (const slider of sliders) {
+      const fraction = (Number(slider.value) - Number(slider.min)) /
+        (Number(slider.max) - Number(slider.min));
+      slider.parentElement.querySelector('.ah-range-fill').style.width =
+        Math.max(0, Math.min(1, fraction)) * 100 + '%';
+      const label = slider.getAttribute('aria-label');
+      slider.setAttribute('aria-valuetext', slider.value + (label.includes('allowance') ? ' percent' : ' inches'));
+    }
+  }
+  document.addEventListener('input', updateTracks);
+  document.addEventListener('click', updateTracks);
+  updateTracks();
 })();
 </script></body></html>

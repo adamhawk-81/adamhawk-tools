@@ -44,7 +44,7 @@
 @media(prefers-reduced-motion:reduce){.ah-shell .ah-button{transition:none}.ah-shell .ah-button:hover:enabled,.ah-shell a.ah-button:hover,.ah-shell .ah-button:active:enabled,.ah-shell a.ah-button:active{transform:none}}
 
 /* Homepage directory and planned-tool gallery. */
-.ah-shell[data-homepage] {background:var(--color-paper);color:var(--color-charcoal)}
+.ah-shell[data-homepage] {--color-acid:var(--color-sour-apple);background:var(--color-paper);color:var(--color-charcoal)}
 .ah-shell[data-homepage] :focus-visible {outline-color:var(--color-charcoal)}
 .ah-shell[data-homepage] .ah-header,.ah-shell[data-homepage] .ah-footer {border-color:var(--color-charcoal)}
 .ah-shell .ah-icon-definitions {position:absolute}
@@ -76,8 +76,51 @@
 .ah-shell .ah-gallery-controls {display:flex;gap:var(--space-2)}
 .ah-shell .ah-gallery-track {display:flex;gap:var(--space-4);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;padding-bottom:var(--space-3)}
 .ah-shell .planned-card {display:flex;flex-direction:column;flex:0 0 calc((100% - 3 * var(--space-4)) / 4);min-width:0;box-sizing:border-box;border:var(--border) solid var(--color-charcoal);scroll-snap-align:start}
-.ah-shell .ah-gallery-heading {display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);background:var(--color-salmon);font:700 var(--label-size)/var(--line-label) var(--font-data)}
+.ah-shell .ah-gallery-heading {color:var(--color-charcoal);display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);background:var(--color-salmon);font:700 var(--label-size)/var(--line-label) var(--font-data)}
 .ah-shell .ah-gallery-heading svg {flex:none;width:var(--target);height:var(--target);color:var(--color-charcoal);fill:none;stroke:var(--color-charcoal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:1023px){.ah-shell .planned-card{flex-basis:calc((100% - 2 * var(--space-4)) / 3)}}
 @media(max-width:767px){.ah-shell .planned-card{flex-basis:calc((100% - var(--space-4)) / 2)}}
 @media(max-width:639px){.ah-shell .planned-card{flex-basis:85%}}
+
+/* Functional Taper tool candidate. Geometry styles live in taper-geometry.css. */
+.ah-shell[data-taper] {background:var(--color-paper);color:var(--color-charcoal);--color-acid:var(--color-sour-apple)}
+.ah-shell[data-taper] .ah-header,.ah-shell[data-taper] .ah-footer {border-color:var(--color-charcoal)}
+.ah-shell .ah-brand-tools {position:relative;display:inline-block;isolation:isolate}
+.ah-shell .ah-brand-tools::before {content:"";position:absolute;z-index:-1;left:calc(-1 * var(--space-1));right:calc(-1 * var(--space-1));top:calc(-1 * var(--space-1));bottom:calc(-1 * var(--space-1));background:var(--color-acid);border:var(--separator) solid var(--color-black);box-sizing:border-box}
+.ah-shell[data-taper] :focus-visible {outline-color:var(--color-charcoal)}
+.ah-shell[data-taper] .ah-meta {color:var(--color-muted)}
+.ah-shell[data-taper] h1 span {color:var(--color-salmon)}
+.ah-shell[data-taper] .intro {margin-bottom:var(--space-8)}
+.ah-shell[data-taper] .studio-shell {border:var(--border) solid var(--color-charcoal)}
+.ah-shell[data-taper] .geometry-heading,.ah-shell[data-taper] .controls-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4)}
+.ah-shell[data-taper] .geometry-heading {padding:var(--space-4) var(--space-6);background:var(--color-salmon);font:700 var(--label-size)/var(--line-label) var(--font-data)}
+.ah-shell[data-taper] .geometry-heading span {font-weight:400}
+.ah-shell[data-taper] .readouts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:var(--border) solid var(--color-salmon)}
+.ah-shell[data-taper] .readout {padding:var(--space-4);border-bottom:var(--separator) solid var(--color-charcoal);min-width:0}
+.ah-shell[data-taper] .readout span {display:block;font:var(--meta-size)/var(--line-body) var(--font-data)}
+.ah-shell[data-taper] .readout strong {display:block;font:700 var(--metric-size)/var(--line-panel) var(--font-data);margin-top:var(--space-2)}
+.ah-shell[data-taper] .readout.primary {background:var(--color-acid)}
+.ah-shell[data-taper] .controls {padding:var(--space-6)}
+.ah-shell[data-taper] .controls h2 {font-size:var(--panel-size);margin:0}
+.ah-shell[data-taper] .control-grid,.ah-shell[data-taper] .stock-cross-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6);margin-top:var(--space-6)}
+.ah-shell[data-taper] .field {min-width:0}
+.ah-shell[data-taper] .field label {display:block;font:700 var(--label-size)/var(--line-label) var(--font-data);margin-bottom:var(--space-2)}
+.ah-shell[data-taper] .pair {display:flex;gap:var(--space-3);align-items:center}
+.ah-shell[data-taper] .ah-range {position:relative;display:block;flex:1;min-width:0;height:var(--target)}
+.ah-shell[data-taper] .ah-range-track {position:absolute;left:14px;right:14px;top:calc(50% - var(--track-height) / 2);height:var(--track-height);background:var(--color-muted);pointer-events:none}
+.ah-shell[data-taper] .ah-range-fill {display:block;height:100%;background:var(--color-acid)}
+.ah-shell[data-taper] .pair input[type=range] {appearance:none;-webkit-appearance:none;box-sizing:border-box;position:relative;width:100%;height:var(--target);margin:0;background:transparent;cursor:pointer;border-radius:var(--radius)}
+.ah-shell[data-taper] input[type=range]::-webkit-slider-runnable-track {height:var(--track-height);background:transparent}
+.ah-shell[data-taper] input[type=range]::-webkit-slider-thumb {-webkit-appearance:none;box-sizing:border-box;width:var(--thumb-height);height:var(--thumb-height);margin-top:calc((var(--track-height) - var(--thumb-height)) / 2);border:var(--border) solid var(--color-black);border-radius:var(--radius);background:var(--color-paper);box-shadow:var(--shadow)}
+.ah-shell[data-taper] input[type=range]::-moz-range-track {height:var(--track-height);background:transparent}
+.ah-shell[data-taper] input[type=range]::-moz-range-thumb {box-sizing:border-box;width:var(--thumb-height);height:var(--thumb-height);border:var(--border) solid var(--color-black);border-radius:var(--radius);background:var(--color-paper);box-shadow:var(--shadow)}
+.ah-shell[data-taper] .pair input[type=number] {box-sizing:border-box;width:96px;min-height:var(--target);border:var(--border) solid var(--color-black);background:var(--color-paper);padding:var(--space-2);font:700 var(--label-size)/var(--line-label) var(--font-data)}
+.ah-shell[data-taper] .length-derived label::after {content:" · calculated";font-weight:400}
+.ah-shell[data-taper] .length-derived input[type=number] {border-color:var(--color-muted)}
+.ah-shell[data-taper] .stock-cross-controls {border-top:var(--separator) solid var(--color-charcoal);margin-top:var(--space-6);padding-top:var(--space-6)}
+.ah-shell[data-taper] .stock-cross-heading {font:700 var(--label-size)/var(--line-label) var(--font-data)}
+.ah-shell[data-taper] .stock-cross-heading span {display:block;font-weight:400}
+.ah-shell[data-taper] .control-footer {font-size:var(--label-size);margin-top:var(--space-6)}
+.ah-shell[data-taper] .warning:not(:empty) {padding:var(--space-4);border:var(--border) solid var(--color-charcoal);margin:var(--space-4)}
+.ah-shell[data-taper] .foot-inner {display:flex;flex-wrap:wrap;gap:var(--space-4);justify-content:space-between;width:100%}
+@media(max-width:639px){.ah-shell[data-taper] .controls{padding:var(--space-4)}.ah-shell[data-taper] .control-grid,.ah-shell[data-taper] .stock-cross-grid{grid-template-columns:1fr}.ah-shell[data-taper] .readouts{grid-template-columns:repeat(2,minmax(0,1fr))}}
