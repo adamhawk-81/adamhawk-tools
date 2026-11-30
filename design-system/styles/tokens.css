@@ -1,0 +1,14 @@
+/* Candidate v1.0: raw values belong here. */
+:root {
+ --color-charcoal:#121214; --color-acid:#DFFF00; --color-salmon:#FF8C74; --color-paper:#F4F4F6; --color-black:#000000; --color-muted:#505054;
+ --font-display:"Arial Black","Helvetica Neue",Arial,sans-serif; --font-body:Arial,Helvetica,sans-serif; --font-data:"Courier New",Courier,monospace;
+ --space-0:0px; --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
+ --border:3px; --border-active:4px; --separator:1px; --radius:0px;
+ --shadow:4px 4px 0px #000000; --shadow-hover:6px 6px 0px #000000; --shadow-pressed:0px 0px 0px #000000;
+ --target:44px; --container:1440px; --motion:100ms;
+ --body-size:1rem; --label-size:.875rem; --meta-size:.75rem; --metric-size:1.5rem;
+ --hero-size:5rem; --tool-size:2.5rem; --section-size:2rem; --panel-size:1.25rem;
+ --hero-tablet:3.5rem; --hero-phone:2.5rem; --tool-compact:2rem; --section-tablet:1.75rem; --section-phone:1.5rem;
+ --line-body:1.5; --line-label:1.4; --line-display:1; --line-heading:1.1; --line-panel:1.2;
+ --track-height:6px; --thumb-width:20px; --thumb-height:28px;
+}

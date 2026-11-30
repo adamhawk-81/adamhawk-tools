@@ -1,0 +1,83 @@
+/* Shell only. No geometry descendant selectors. Fixed breakpoints are contract values. */
+.ah-shell {margin:var(--space-0);background:var(--color-charcoal);color:var(--color-paper);font:var(--body-size)/var(--line-body) var(--font-body)}
+.ah-shell .ah-box,.ah-shell .ah-container,.ah-shell .ah-button,.ah-shell .ah-input {box-sizing:border-box;border-radius:var(--radius)}
+.ah-shell .ah-container {max-width:var(--container);margin:auto;padding:var(--space-8)}
+.ah-shell .ah-header {border-bottom:var(--border) solid var(--color-salmon)}
+.ah-shell .ah-header .ah-container,.ah-shell .ah-footer {display:flex;justify-content:space-between;align-items:center;gap:var(--space-6);flex-wrap:wrap}
+.ah-shell a {color:inherit;text-underline-offset:var(--space-1)}
+.ah-shell .ah-nav {display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:center;font:700 var(--label-size)/var(--line-label) var(--font-data)}
+.ah-shell .ah-brand {font:900 var(--panel-size)/var(--line-panel) var(--font-display);text-decoration:none}
+.ah-shell .ah-hero {display:grid;grid-template-columns:7fr 5fr;gap:var(--space-8);align-items:center}
+.ah-shell h1,.ah-shell h2,.ah-shell h3 {font-family:var(--font-display);font-weight:900;text-transform:uppercase;line-height:var(--line-heading);letter-spacing:-.025em}
+.ah-shell h1 {font-size:var(--tool-size)}
+.ah-shell .ah-hero h1 {font-size:var(--hero-size);line-height:var(--line-display);letter-spacing:-.045em}
+.ah-shell h2 {font-size:var(--section-size)}
+.ah-shell h3 {font-size:var(--panel-size);line-height:var(--line-panel);letter-spacing:-.015em}
+.ah-shell p {max-width:70ch}
+.ah-shell .ah-meta {font:var(--meta-size)/var(--line-body) var(--font-data);letter-spacing:.04em;color:var(--color-salmon)}
+.ah-shell .ah-section {margin-block:var(--space-16)}
+.ah-shell .ah-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+.ah-shell .ah-panel {border:var(--border) solid var(--color-black);background:var(--color-paper);color:var(--color-charcoal);padding:var(--space-6);min-width:var(--space-0)}
+.ah-shell .ah-chrome {background:var(--color-salmon);color:var(--color-charcoal);padding:var(--space-4);border:var(--border) solid var(--color-black);font:700 var(--label-size)/var(--line-label) var(--font-data)}
+.ah-shell .ah-panel .ah-meta {color:var(--color-muted)}
+.ah-shell .ah-button {display:inline-flex;justify-content:center;align-items:center;min-height:var(--target);min-width:var(--target);padding:var(--space-3) var(--space-4);border:var(--border) solid var(--color-black);background:var(--color-acid);color:var(--color-charcoal);box-shadow:var(--shadow);font:700 var(--label-size)/var(--line-label) var(--font-data);text-decoration:none;cursor:pointer;transition:transform var(--motion) linear,box-shadow var(--motion) linear}
+.ah-shell .ah-secondary {background:var(--color-salmon)}
+.ah-shell .ah-quiet {background:var(--color-paper)}
+.ah-shell .ah-button:hover:enabled,.ah-shell a.ah-button:hover {transform:translate(-2px,-2px);box-shadow:var(--shadow-hover)}
+.ah-shell .ah-button:active:enabled,.ah-shell a.ah-button:active {transform:translate(4px,4px);box-shadow:var(--shadow-pressed)}
+.ah-shell .ah-button:disabled {background:var(--color-paper);color:var(--color-muted);box-shadow:none;cursor:not-allowed}
+.ah-shell :focus-visible {outline:var(--border) solid var(--color-acid);outline-offset:var(--space-1)}
+.ah-shell .ah-panel :focus-visible {outline-color:var(--color-charcoal)}
+.ah-shell .ah-input {min-height:var(--target);width:100%;border:var(--border) solid var(--color-black);padding:var(--space-2);background:var(--color-paper);color:var(--color-charcoal);font:700 var(--label-size)/var(--line-label) var(--font-data)}
+.ah-shell .ah-label {display:block;margin-bottom:var(--space-2);font:700 var(--label-size)/var(--line-label) var(--font-data)}
+.ah-shell .ah-controls {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4)}
+.ah-shell .ah-field {min-width:var(--space-0)}
+.ah-shell .ah-row {display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:center;margin-block:var(--space-4)}
+.ah-shell .ah-footer {border-top:var(--border) solid var(--color-salmon);padding:var(--space-8);font:var(--label-size)/var(--line-label) var(--font-data)}
+.ah-shell .ah-skip {position:absolute;left:var(--space-4);top:var(--space-4);transform:translateY(-200%);z-index:10;background:var(--color-acid);color:var(--color-charcoal);padding:var(--space-4)}
+.ah-shell .ah-skip:focus {transform:none}
+.ah-shell .ah-table-wrap {overflow:auto}
+.ah-shell table {border-collapse:collapse;width:100%;font:var(--label-size)/var(--line-body) var(--font-data);font-variant-numeric:tabular-nums}
+.ah-shell th,.ah-shell td {padding:var(--space-3);border:var(--separator) solid var(--color-charcoal);text-align:left;vertical-align:top}
+@media(max-width:1023px){.ah-shell .ah-container{padding:var(--space-6)}.ah-shell .ah-hero{grid-template-columns:1fr}.ah-shell .ah-hero h1{font-size:var(--hero-tablet)}.ah-shell h1{font-size:var(--tool-compact)}.ah-shell h2{font-size:var(--section-tablet)}.ah-shell .ah-grid,.ah-shell .ah-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:639px){.ah-shell .ah-container,.ah-shell .ah-panel{padding:var(--space-4)}.ah-shell .ah-hero h1{font-size:var(--hero-phone)}.ah-shell h2{font-size:var(--section-phone)}.ah-shell .ah-grid,.ah-shell .ah-controls{grid-template-columns:1fr}.ah-shell .ah-section{margin-block:var(--space-12)}}
+@media(prefers-reduced-motion:reduce){.ah-shell .ah-button{transition:none}.ah-shell .ah-button:hover:enabled,.ah-shell a.ah-button:hover,.ah-shell .ah-button:active:enabled,.ah-shell a.ah-button:active{transform:none}}
+
+/* Homepage directory and planned-tool gallery. */
+.ah-shell[data-homepage] {background:var(--color-paper);color:var(--color-charcoal)}
+.ah-shell[data-homepage] :focus-visible {outline-color:var(--color-charcoal)}
+.ah-shell[data-homepage] .ah-header,.ah-shell[data-homepage] .ah-footer {border-color:var(--color-charcoal)}
+.ah-shell .ah-icon-definitions {position:absolute}
+.ah-shell .ah-nav a {display:inline-flex;align-items:center;min-height:var(--target)}
+.ah-shell .ah-home-intro h1 {grid-column:1 / -1;margin:var(--space-0)}
+.ah-shell .ah-home-title-line {white-space:nowrap}
+.ah-shell .ah-home-title-accent {color:var(--color-salmon)}
+@media (640px <= width < 672px){.ah-shell .ah-home-intro h1{font-size:var(--hero-phone)}}
+@media(max-width:479px){.ah-shell .ah-home-intro h1{font-size:var(--section-phone)}}
+.ah-shell .ah-home-intro {row-gap:var(--space-4)}
+.ah-shell .ah-section-heading {display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);border-bottom:var(--border) solid var(--color-salmon);padding-bottom:var(--space-4);margin-bottom:var(--space-4)}
+.ah-shell .ah-section-heading h2,.ah-shell .ah-section-heading p {margin:var(--space-0)}
+.ah-shell .ah-card {display:flex;flex-direction:column;min-width:0;border:var(--border) solid var(--color-charcoal)}
+.ah-shell .ah-card-visual {display:grid;place-items:center;overflow:hidden;aspect-ratio:2 / 1;background:var(--color-paper);color:var(--color-charcoal);border-bottom:var(--border) solid var(--color-salmon)}
+.ah-shell a.ah-card-visual:focus-visible {outline-offset:calc(-1 * var(--space-1))}
+.ah-shell .ah-card-visual > svg {display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+@media (prefers-reduced-motion:no-preference) {
+  .ah-shell[data-homepage] .ah-card-visual > svg {transition:transform var(--motion) linear}
+  .ah-shell[data-homepage] .ah-card:has(a.ah-card-visual:is(:hover,:focus-visible),.ah-card-action .ah-button:is(:hover,:focus-visible)) .ah-card-visual > svg {transform:scale(1.05)}
+}
+.ah-shell .ah-card-body {flex:1;display:flex;flex-direction:column;border:0;overflow-wrap:anywhere}
+.ah-shell .ah-card-body h3 {margin:var(--space-4) 0 var(--space-2)}
+.ah-shell .ah-card-body p {margin:0 0 var(--space-4)}
+.ah-shell .ah-card-meta {display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2);font:var(--meta-size)/var(--line-body) var(--font-data);color:var(--color-muted)}
+.ah-shell .ah-status {display:inline-block;padding:var(--space-1) var(--space-2);border:var(--separator) solid var(--color-charcoal);color:var(--color-charcoal);white-space:nowrap}
+.ah-shell .ah-status-live {background:var(--color-acid);border:var(--border) solid var(--color-black);font-weight:700}
+.ah-shell .ah-card-action {margin-top:auto}
+.ah-shell .unavailable,.ah-shell .ah-disclaimer {font-size:var(--label-size);color:var(--color-muted)}
+.ah-shell .ah-gallery-controls {display:flex;gap:var(--space-2)}
+.ah-shell .ah-gallery-track {display:flex;gap:var(--space-4);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;padding-bottom:var(--space-3)}
+.ah-shell .planned-card {display:flex;flex-direction:column;flex:0 0 calc((100% - 3 * var(--space-4)) / 4);min-width:0;box-sizing:border-box;border:var(--border) solid var(--color-charcoal);scroll-snap-align:start}
+.ah-shell .ah-gallery-heading {display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);background:var(--color-salmon);font:700 var(--label-size)/var(--line-label) var(--font-data)}
+.ah-shell .ah-gallery-heading svg {flex:none;width:var(--target);height:var(--target);color:var(--color-charcoal);fill:none;stroke:var(--color-charcoal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1023px){.ah-shell .planned-card{flex-basis:calc((100% - 2 * var(--space-4)) / 3)}}
+@media(max-width:767px){.ah-shell .planned-card{flex-basis:calc((100% - var(--space-4)) / 2)}}
+@media(max-width:639px){.ah-shell .planned-card{flex-basis:85%}}
