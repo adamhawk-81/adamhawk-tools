@@ -1,424 +1,244 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tapered Scroll Forging Calculator</title>
-
-<style>
-
-:root { color-scheme: light; }
-body { margin:0; background:#f6f8f8; color:#243438; font-family:Arial,Helvetica,sans-serif; }
-.site-header { background:#fff; border-bottom:1px solid #dce5e5; }
-.site-header-inner { max-width:1160px; margin:auto; padding:19px 24px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
-.brand { font-size:20px; font-weight:700; letter-spacing:-.5px; text-decoration:none; color:#263a3e; }
-.brand span { color:#438691; }
-.site-nav { display:flex; gap:23px; flex-wrap:wrap; }
-.site-nav a { font-size:13px; text-decoration:none; color:#536568; }
-.site-nav a:hover { color:#438691; }
-#scroll-tool { --accent:#438691; --ink:#243438; --muted:#627276; --border:#d9e4e4; font:15px Arial,Helvetica,sans-serif; color:var(--ink); max-width:1160px; margin:auto; padding:34px 24px 54px; box-sizing:border-box; }
-#scroll-tool * { box-sizing:border-box; }
-#scroll-tool h2 { font-size:clamp(27px,4vw,37px); font-weight:600; letter-spacing:-1px; margin:0 0 12px; }
-#scroll-tool h3 { font-size:19px; font-weight:600; margin:0 0 18px; }
-#scroll-tool h4 { font-size:15px; margin:22px 0 8px; }
-#scroll-tool p { color:var(--muted); line-height:1.65; }
-#scroll-tool .layout { display:grid; grid-template-columns:minmax(290px,340px) minmax(0,1fr); gap:22px; }
-#scroll-tool .panel { background:#fff; border:1px solid var(--border); border-radius:17px; padding:24px; margin-bottom:20px; min-width:0; box-shadow:0 3px 16px rgba(34,68,72,.035); }
-#scroll-tool label { display:block; font-size:13px; font-weight:600; margin:18px 0 8px; }
-#scroll-tool .pair { display:flex; align-items:center; gap:12px; }
-#scroll-tool input[type=range] { flex:1; min-width:0; accent-color:var(--accent); }
-#scroll-tool input[type=number], #scroll-tool select { padding:10px 11px; border:1px solid #cbd9da; background:#fff; color:var(--ink); font:inherit; border-radius:9px; }
-#scroll-tool input[type=number] { width:88px; }
-#scroll-tool select { width:100%; }
-#scroll-tool input:focus-visible, #scroll-tool select:focus-visible, #scroll-tool button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-#scroll-tool button { background:var(--accent); color:#fff; border:1px solid var(--accent); border-radius:10px; padding:12px 17px; cursor:pointer; font:inherit; font-weight:600; margin:12px 8px 0 0; transition:transform .15s,background .15s; }
-#scroll-tool button:hover { background:#346f78; transform:translateY(-1px); }
-#scroll-tool #sc-print { background:#fff; color:var(--accent); }
-#scroll-tool #sc-print:hover { background:#eef6f6; }
-#scroll-tool .results { display:grid; grid-template-columns:1fr 1fr; gap:0 15px; }
-#scroll-tool .metric { padding:17px 7px; border-bottom:1px solid var(--border); }
-#scroll-tool .metric span { display:block; font-size:12px; line-height:1.5; color:var(--muted); }
-#scroll-tool .metric strong { display:block; font-size:22px; font-weight:600; margin-top:7px; overflow-wrap:anywhere; }
-#scroll-tool .primary strong { color:var(--accent); }
-#scroll-tool .note { font-size:12px; }
-#scroll-tool .warning { color:#a34e20; font-size:13px; }
-#scroll-tool .hidden { display:none!important; }
-#scroll-tool .lesson { background:#fff; border:1px solid var(--border); border-radius:17px; padding:25px; margin:24px 0 28px; }
-#scroll-tool .lesson h3 { font-size:20px; }
-#scroll-tool .lesson .equation { background:#eef6f6; border-left:3px solid var(--accent); border-radius:0 9px 9px 0; padding:15px 12px; margin:12px 0; text-align:center; font-size:clamp(16px,3vw,21px); font-weight:600; overflow-x:auto; }
-#scroll-tool .lesson .example { background:#f5f8f8; border-radius:10px; padding:15px; margin:15px 0; }
-#scroll-tool details { border-top:1px solid #ddd; padding-top:15px; margin-top:20px; }
-#scroll-tool summary { cursor:pointer; font-weight:600; color:#346f78; }
-#scroll-tool .preview-box { width:100%; background:#fafafa; border:1px solid #dce5e5; border-radius:12px; overflow:hidden; }
-#scroll-tool #sc-preview-canvas { display:block; width:100%; height:auto; background:#fafafa; }
-.site-footer { border-top:1px solid #dce5e5; padding:25px 24px; background:#fff; color:#66787b; font-size:12px; text-align:center; }
-.access-tag { display:inline-block; background:#e8f2f2; color:#346f78; border-radius:20px; padding:5px 12px; font-size:12px; font-weight:700; margin-bottom:15px; }
-@media(max-width:760px) { #scroll-tool { padding:24px 14px 36px; } #scroll-tool .layout { grid-template-columns:1fr; } #scroll-tool .panel,#scroll-tool .lesson { padding:18px; } .site-header-inner { padding:16px; } }
-@media print { .site-header,.site-footer,#sc-reset,#sc-print { display:none!important; } body { background:#fff; } #scroll-tool { max-width:none; } #scroll-tool .panel,#scroll-tool .lesson { break-inside:avoid; box-shadow:none; } }
-
-</style>
-<style id="site-header-match">
-body{background:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-.site-header{position:relative;border-bottom:3px solid #438691;background:#fff}
-.header-inner{max-width:1320px;margin:auto;padding:21px clamp(44px,5vw,82px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.header-inner:before{content:"";position:absolute;left:12px;top:19px;bottom:19px;width:4px;background:#438691;border-radius:8px}
-.site-header .brand{font-size:19px;font-weight:800;letter-spacing:.075em;text-decoration:none;line-height:1.3;color:#263338}
-.site-header .brand span{display:block;font-size:11px;font-weight:500;letter-spacing:.15em;color:#62767c;margin-top:4px}
-.topnav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.topnav a{font-size:13px;text-decoration:none;font-weight:600;color:#3d5055}
-.topnav a:hover{color:#438691}
-@media(max-width:780px){.header-inner{padding-left:24px;padding-right:24px}}
-@media(max-width:600px){.header-inner:before{left:5px;top:16px;bottom:16px}.topnav{gap:14px}}
-@media(max-width:440px){.header-inner{padding-left:20px;padding-right:20px}}
-</style>
-<style id="scroll-site-alignment">
-#scroll-tool{max-width:1320px;padding:44px clamp(44px,5vw,82px) 86px;background:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-#scroll-tool .tool-intro{padding:26px 0 30px;border-bottom:1px solid #d5e0e2;margin-bottom:38px}
-#scroll-tool .tool-intro .eyebrow{display:inline-block;position:relative;padding-left:26px;color:#438691;font-size:12px;letter-spacing:.17em;font-weight:800;margin:0 0 18px}
-#scroll-tool .tool-intro .eyebrow:before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:5px;border-radius:5px;background:#438691}
-#scroll-tool .tool-intro h1{font-size:clamp(34px,5vw,55px);font-weight:800;letter-spacing:-.052em;line-height:1.13;margin:0;color:#263338}
-#scroll-tool .tool-intro h1 span{color:#438691}
-#scroll-tool .tool-intro>p:last-child{font-size:17px;max-width:850px;margin:20px 0 0;color:#687d83;line-height:1.65}
-#scroll-tool .lesson{background:#f7fafb;border:1px solid #cbd8da;border-radius:13px 13px 0 0;padding:28px;margin:0 0 32px}
-#scroll-tool .panel{border:1px solid #aebec1;border-radius:13px 13px 0 0;background:#fdfefe}
-#scroll-tool .panel h3{position:relative;padding-left:15px;font-weight:800;color:#293e44}
-#scroll-tool .panel h3:before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:4px;background:#438691;border-radius:6px}
-#scroll-tool .lesson h3{font-weight:800;color:#293e44}
-#scroll-tool .lesson .equation{background:#f1f6f6}
-.site-footer{border-top:5px solid #293d43}
-@media(max-width:780px){#scroll-tool{padding:28px 24px 60px}}
-@media(max-width:440px){#scroll-tool{padding:24px 20px 52px}}
-</style></head>
-
-<body>
-<header class="site-header"><div class="header-inner"><a class="brand" href="/">ADAM HAWK<span>DESIGN &amp; FABRICATION TOOLS</span></a><nav class="topnav" aria-label="Main navigation"><a href="/">← All Tools</a><a href="https://adamhawk.com" target="_blank" rel="noopener">Artist Website ↗</a></nav></div></header>
-
-<div id="scroll-tool">
-
-<section class="tool-intro"><p class="eyebrow">FORGING CALCULATORS / SCROLL GEOMETRY</p><h1>Tapered Scroll <span>Calculator</span></h1>
-
-<p>
-Design a square-section tapered scroll and estimate
-the original square stock length needed to forge it.
-All dimensions are in inches.
-</p></section>
-
-<section class="lesson">
-
-<h3>How the Calculation Works</h3>
-
-<p>
-A tapered scroll begins as square stock, is drawn into
-a progressively smaller square section, and then bent
-into a spiral. The calculator uses spiral geometry and
-conservation of volume to estimate the required material.
-</p>
-
-<h4>1. Calculate the spiral geometry</h4>
-
-<p>
-The centerline follows an Archimedean spiral,
-where radius increases uniformly with angle:
-</p>
-
-<div class="equation">
-r(θ) = r₀ + pθ / (2π)
-</div>
-
-<p>
-<strong>r₀</strong> = inner centerline radius<br>
-<strong>p</strong> = radial pitch per turn<br>
-<strong>θ</strong> = angle in radians
-</p>
-
-<p>
-The calculator divides the spiral into many short
-segments and adds their lengths to estimate the
-developed centerline length.
-</p>
-
-<h4>2. Calculate the tapered bar volume</h4>
-
-<p>
-For a square bar tapering linearly from starting width
-W to finished tip width T:
-</p>
-
-<div class="equation">
-V = L × (W² + WT + T²) / 3
-</div>
-
-<p>
-<strong>V</strong> = finished taper volume<br>
-<strong>L</strong> = developed centerline length<br>
-<strong>W</strong> = starting square width<br>
-<strong>T</strong> = finished square tip width
-</p>
-
-<h4>3. Calculate the original stock length</h4>
-
-<p>
-Divide the finished volume by the starting
-cross-sectional area:
-</p>
-
-<div class="equation">
-L<sub>stock</sub> = V / W²
-</div>
-
-<div class="example">
-<p><strong>Example:</strong></p>
-
-<p>
-A 12" long taper drawn from 1" square stock
-to a ¼" square tip:
-</p>
-
-<p>
-V = 12 × (1² + 1 × 0.25 + 0.25²) / 3
-</p>
-
-<p><strong>V = 5.250 in³</strong></p>
-
-<p>
-L<sub>stock</sub> = 5.250 / 1²
-</p>
-
-<p>
-<strong>Original stock required = 5.250"</strong>
-</p>
-</div>
-
-<details>
-<summary>Additional reference: diameter and allowance</summary>
-
-<h4>4. Calculate radial pitch from outside diameter</h4>
-
-<div class="equation">
-p = (D/2 − r₀ − W<sub>outer</sub>/2) / N
-</div>
-
-<p>
-D = target outside diameter<br>
-W<sub>outer</sub> = width at the outer end<br>
-N = number of turns
-</p>
-
-<h4>5. Add material allowance</h4>
-
-<div class="equation">
-L<sub>prepare</sub> =
-L<sub>stock</sub> × (1 + P/100)
-</div>
-
-<p>
-P is the additional material allowance percentage.
-A theoretical 5.250" requirement with 5% allowance
-becomes approximately 5.513".
-</p>
-
-</details>
-
-<p class="note">
-This is a geometric estimating tool, not a physical
-forging or bending simulation. Actual results may
-vary due to distortion, bending strain, scale loss,
-and forging technique.
-</p>
-
-</section>
-
-<div class="layout">
-
-<section>
-
-<div class="panel">
-
-<h3>Starting Stock &amp; Taper</h3>
-
-<label for="sc-stock">Starting square width</label>
-<div class="pair">
-<input id="sc-stock-r" type="range"
-min=".25" max="3" step=".05" value="1">
-<input id="sc-stock" type="number"
-min=".001" step=".05" value="1">
-</div>
-
-<label for="sc-tip">Finished tip width</label>
-<div class="pair">
-<input id="sc-tip-r" type="range"
-min="0" max="2" step=".025" value=".25">
-<input id="sc-tip" type="number"
-min="0" step=".025" value=".25">
-</div>
-
-<label for="sc-loss">Extra stock allowance (%)</label>
-<div class="pair">
-<input id="sc-loss-r" type="range"
-min="0" max="20" step="1" value="5">
-<input id="sc-loss" type="number"
-min="0" step="1" value="5">
-</div>
-
-<label for="sc-direction">Taper orientation</label>
-
-<select id="sc-direction">
-<option value="outer">
-Thick end outside, fine tip inside
-</option>
-<option value="inner">
-Thick end inside, fine tip outside
-</option>
-</select>
-
-</div>
-
-<div class="panel">
-
-<h3>Scroll Geometry</h3>
-
-<label for="sc-turns">Number of turns</label>
-<div class="pair">
-<input id="sc-turns-r" type="range"
-min=".25" max="4" step=".05" value="1.75">
-<input id="sc-turns" type="number"
-min=".01" step=".05" value="1.75">
-</div>
-
-<label for="sc-radius">Inner centerline radius</label>
-<div class="pair">
-<input id="sc-radius-r" type="range"
-min=".1" max="4" step=".05" value=".4">
-<input id="sc-radius" type="number"
-min=".001" step=".05" value=".4">
-</div>
-
-<label for="sc-sizing">Scroll sizing method</label>
-<select id="sc-sizing">
-<option value="diameter">Target outside diameter</option>
-<option value="pitch">Radial pitch per turn</option>
-</select>
-
-<div id="sc-target-row">
-
-<label for="sc-target">Desired outside diameter</label>
-<div class="pair">
-<input id="sc-target-r" type="range"
-min=".5" max="30" step=".05" value="4.9">
-<input id="sc-target" type="number"
-min=".001" step=".05" value="4.9">
-</div>
-
-</div>
-
-<div id="sc-pitch-row" class="hidden">
-
-<label for="sc-spacing">Centerline radial pitch / turn</label>
-<div class="pair">
-<input id="sc-spacing-r" type="range"
-min=".01" max="8" step=".05" value="1">
-<input id="sc-spacing" type="number"
-min=".001" step=".05" value="1">
-</div>
-
-</div>
-
-<p id="sc-sizing-note" class="note"></p>
-
-<button id="sc-reset" type="button">
-Reset Calculator
-</button>
-
-<button id="sc-print" type="button">
-Print Results
-</button>
-
-</div>
-
-</section>
-
-<section>
-
-<div class="panel">
-
-<h3>Scroll Preview</h3>
-
-<div class="preview-box">
-
-<canvas
-id="sc-preview-canvas"
-width="900"
-height="675"
-aria-label="Top view of tapered spiral scroll">
-</canvas>
-
-</div>
-
-<p class="note">
-Top view of the tapered square-section bar.
-The illustrated bar width changes along the spiral.
-The geometry is drawn proportionally within the preview.
-</p>
-
-<p id="sc-warning" class="warning"></p>
-
-</div>
-
-<div class="panel">
-
-<h3>Calculated Results</h3>
-
-<div class="results">
-
-<div class="metric primary">
-<span>Original stock length, with allowance</span>
-<strong id="sc-required">—</strong>
-</div>
-
-<div class="metric">
-<span>Theoretical original stock length</span>
-<strong id="sc-theory">—</strong>
-</div>
-
-<div class="metric">
-<span>Finished taper centerline length</span>
-<strong id="sc-arc">—</strong>
-</div>
-
-<div class="metric">
-<span>Approximate overall scroll diameter</span>
-<strong id="sc-diam">—</strong>
-</div>
-
-<div class="metric">
-<span>Finished taper volume</span>
-<strong id="sc-volume">—</strong>
-</div>
-
-<div class="metric">
-<span>Radial pitch per turn</span>
-<strong id="sc-pitch">—</strong>
-</div>
-
-</div>
-
-<p class="note">
-Theoretical estimates assume linear reduction of both
-square-section dimensions along the developed taper.
-Material allowance is added to the calculated
-original stock length.
-</p>
-
-</div>
-
-</section>
-
-</div>
-
-</div>
-
-<script>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tapered Scroll Calculator | Adam Hawk Tools</title>
+    <link rel="stylesheet" href="../design-system/styles/tokens.css">
+    <link rel="stylesheet" href="../design-system/styles/components.css">
+    <link rel="stylesheet" href="../design-system/styles/calculator-notice.css">
+    <link rel="stylesheet" href="../design-system/styles/buttons.css">
+    <link rel="stylesheet" href="calculator.css">
+    <link rel="stylesheet" href="../design-system/styles/navigation.css">
+  </head>
+  <body class="ah-shell scroll-page">
+    <a class="ah-skip" href="#scroll-tool">Skip to calculator</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="https://adamhawk-tools.com/" class="brand">ADAM HAWK<span>DESIGN &amp; FABRICATION TOOLS</span></a>
+        <nav class="topnav" aria-label="Main navigation"><a href="https://adamhawk-tools.com/">← All Tools</a><a href="https://www.adamhawk.com" target="_blank" rel="noopener">Artist Website ↗</a><a href="https://www.instagram.com/adamhawk_/" target="_blank" rel="noopener" aria-label="Instagram">Instagram ↗</a></nav>
+      </div>
+    </header>
+    <main id="scroll-tool">
+      <p class="eyebrow">FORGING CALCULATORS / SCROLL GEOMETRY</p>
+      <h1>Tapered Scroll Calculator</h1>
+      <p class="intro">Design a tapered scroll and calculate the square stock size and cut length needed to forge it. Dimensions in inches.</p>
+
+      <div class="studio-shell">
+        <section aria-labelledby="sc-visualization-title">
+          <div class="visualization-heading">
+            <div>
+              <p>LIVE GEOMETRY</p>
+              <h2 id="sc-visualization-title">Scroll visualization</h2>
+            </div>
+            <label class="dimension-toggle">
+              <input id="sc-show-dimensions" type="checkbox" aria-controls="sc-dimensions" checked>
+              Show dimensions
+            </label>
+          </div>
+          <figure class="viewport">
+            <figcaption><strong>Top view</strong><span id="sc-preview-label"></span></figcaption>
+            <div class="drawing">
+              <canvas id="sc-preview-canvas" width="900" height="675" role="img" aria-label="Top view of tapered spiral scroll">Top view of the tapered square-section bar.</canvas>
+              <svg id="sc-dimensions" class="draft-dims" viewBox="0 0 900 675" role="img" aria-label="Scroll dimensions"></svg>
+            </div>
+          </figure>
+          <figure class="viewport stock-preview" aria-labelledby="sc-stock-preview-title">
+            <figcaption><strong id="sc-stock-preview-title">Original square stock</strong></figcaption>
+            <div class="stock-views">
+              <div>
+                <span>Cross section</span>
+                <svg viewBox="0 0 120 72" aria-hidden="true"><rect id="sc-stock-cross"></rect></svg>
+                <span id="sc-stock-section">—</span>
+              </div>
+              <div>
+                <span>Side view</span>
+                <svg viewBox="0 0 360 72" aria-hidden="true"><rect id="sc-stock-side"></rect></svg>
+                <span id="sc-stock-cut">—</span>
+              </div>
+            </div>
+          </figure>
+          <div class="results" role="group" aria-label="Calculated results">
+
+            <div class="metric primary">
+              <span>Stock to prepare</span>
+              <div>
+                <strong id="sc-required">—</strong>
+                <span id="sc-required-section"></span>
+              </div>
+            </div>
+
+            <div class="metric">
+              <span>Theoretical original stock length</span>
+              <strong id="sc-theory">—</strong>
+            </div>
+
+            <div class="metric">
+              <span>Finished taper centerline length</span>
+              <strong id="sc-arc">—</strong>
+            </div>
+
+            <div class="metric">
+              <span>Approximate overall scroll diameter</span>
+              <strong id="sc-diam">—</strong>
+            </div>
+
+            <div class="metric">
+              <span>Finished taper volume</span>
+              <strong id="sc-volume">—</strong>
+            </div>
+
+            <div class="metric">
+              <span>Radial pitch per turn</span>
+              <strong id="sc-pitch">—</strong>
+            </div>
+
+          </div>
+          <div class="warning-row">
+            <span class="warning-reserve" aria-hidden="true">Radial pitch may be too small for the bar width. Inner radius is tight relative to the bar width.</span>
+            <span class="warning-reserve" aria-hidden="true">Enter valid dimensions. Tip width must not exceed taper start width.</span>
+            <p id="sc-warning" class="warning" role="status"></p>
+          </div>
+        </section>
+
+        <section class="controls" aria-labelledby="sc-controls-title">
+          <div class="controls-head">
+            <h2 id="sc-controls-title">Dimensions &amp; stock settings</h2>
+            <span class="aht-target"><button class="aht-btn aht-btn--danger" id="sc-reset" type="button">Reset calculator</button></span>
+          </div>
+          <div class="controls-layout">
+            <figure class="viewport settings-preview" aria-hidden="true">
+              <figcaption>Live scroll preview</figcaption>
+              <canvas id="sc-settings-canvas" width="900" height="675"></canvas>
+            </figure>
+            <div class="control-fields">
+              <section class="control-group" aria-labelledby="sc-stock-title">
+                <h3 id="sc-stock-title">Starting stock &amp; taper</h3>
+                <div class="control-grid">
+                  <div class="field">
+                    <label id="sc-stock-label" for="sc-stock">Taper start square width (in)</label>
+                    <div class="pair">
+                      <span class="slider-rail">
+                        <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
+                        <input id="sc-stock-r" type="range" min=".25" max="3" step=".05" value="1" aria-labelledby="sc-stock-label" data-unit="inches">
+                      </span>
+                      <input id="sc-stock" type="number" min=".001" step=".05" value="1">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label id="sc-tip-label" for="sc-tip">Finished tip width (in)</label>
+                    <div class="pair">
+                      <span class="slider-rail">
+                        <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
+                        <input id="sc-tip-r" type="range" min="0" max="2" step=".025" value=".25" aria-labelledby="sc-tip-label" data-unit="inches">
+                      </span>
+                      <input id="sc-tip" type="number" min="0" step=".025" value=".25">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label id="sc-loss-label" for="sc-loss">Extra stock allowance (%)</label>
+                    <div class="pair">
+                      <span class="slider-rail">
+                        <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
+                        <input id="sc-loss-r" type="range" min="0" max="20" step="1" value="5" aria-labelledby="sc-loss-label" data-unit="percent">
+                      </span>
+                      <input id="sc-loss" type="number" min="0" step="1" value="5">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="sc-direction">Taper orientation</label>
+                    <select id="sc-direction">
+                      <option value="outer">Thick end outside, fine tip inside</option>
+                      <option value="inner">Thick end inside, fine tip outside</option>
+                    </select>
+                  </div>
+                </div>
+              </section>
+              <section class="control-group" aria-labelledby="sc-geometry-title">
+                <h3 id="sc-geometry-title">Scroll geometry</h3>
+                <div class="control-grid">
+                  <div class="field">
+                    <label id="sc-turns-label" for="sc-turns">Number of turns</label>
+                    <div class="pair">
+                      <span class="slider-rail">
+                        <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
+                        <input id="sc-turns-r" type="range" min=".25" max="4" step=".05" value="1.75" aria-labelledby="sc-turns-label" data-unit="turns">
+                      </span>
+                      <input id="sc-turns" type="number" min=".01" step=".05" value="1.75">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label id="sc-radius-label" for="sc-radius">Inner centerline radius (in)</label>
+                    <div class="pair">
+                      <span class="slider-rail">
+                        <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
+                        <input id="sc-radius-r" type="range" min=".1" max="4" step=".05" value=".4" aria-labelledby="sc-radius-label" data-unit="inches">
+                      </span>
+                      <input id="sc-radius" type="number" min=".001" step=".05" value=".4">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="sc-sizing">Scroll sizing method</label>
+                    <select id="sc-sizing">
+                      <option value="diameter">Target outside diameter</option>
+                      <option value="pitch">Radial pitch per turn</option>
+                    </select>
+                  </div>
+                  <div id="sc-target-row" class="field">
+                    <label id="sc-target-label" for="sc-target">Desired outside diameter (in)</label>
+                    <div class="pair">
+                      <span class="slider-rail">
+                        <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
+                        <input id="sc-target-r" type="range" min=".5" max="30" step=".05" value="5.5" aria-labelledby="sc-target-label" data-unit="inches">
+                      </span>
+                      <input id="sc-target" type="number" min=".001" step=".05" value="5.5">
+                    </div>
+                  </div>
+                  <div id="sc-pitch-row" class="field hidden">
+                    <label id="sc-spacing-label" for="sc-spacing">Radial pitch per turn (in)</label>
+                    <div class="pair">
+                      <span class="slider-rail">
+                        <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
+                        <input id="sc-spacing-r" type="range" min=".01" max="8" step=".05" value="1" aria-labelledby="sc-spacing-label" data-unit="inches">
+                      </span>
+                      <input id="sc-spacing" type="number" min=".001" step=".05" value="1">
+                    </div>
+                  </div>
+                </div>
+                <p id="sc-sizing-note" class="note"></p>
+              </section>
+              <p class="note">The original square bar matches the thick end of the taper. Cut length is estimated by conserving volume as both square-section dimensions taper linearly. The allowance adds length to the cut.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <details class="use-notice">
+        <summary>About / Intellectual Property &amp; Use Terms</summary>
+        <div class="use-notice-body">
+          <h2>Public Beta · Intellectual Property &amp; Use Terms</h2>
+          <p>© 2026 Adam Hawk. All rights reserved.</p>
+          <p>These tools are available as a public beta for evaluation, exploration, and feedback. Public access does not grant permission to copy, distribute, sublicense, publish, reverse engineer, or create derivative versions of the software, its source code, interface, or original computational methods, except where applicable law permits otherwise or written permission has been granted.</p>
+          <p>Users retain rights to their own original designs and project content, subject to applicable third-party rights. Adam Hawk retains rights to the software and its original implementation.</p>
+          <p>You may share links to the public tools. Please report issues and suggestions directly to the developer. Availability of the tools and any download or export features does not grant a license to redistribute the application or its source code.</p>
+          <p><strong>Evaluation notice.</strong> Experimental design aids only. Verify all applicable dimensions, materials, calculations, fabrication methods, performance requirements, and safety considerations before construction or use. No professional certification or warranty is provided.</p>
+          <p>These are use notices, not a signed agreement. A separate acceptance step may be needed to establish enforceable contractual obligations.</p>
+          <p>Licensing and project information <a href="https://adamhawk-tools.com">adamhawk-tools.com</a></p>
+        </div>
+      </details>
+      <dialog id="sc-reset-confirmation" aria-labelledby="reset-title" aria-describedby="reset-description">
+        <form method="dialog">
+          <h2 id="reset-title">Reset calculator?</h2>
+          <p id="reset-description">Your current dimensions and stock settings will be discarded.</p>
+          <div class="reset-dialog-actions">
+            <span class="aht-target"><button class="aht-btn" value="cancel" autofocus>Cancel</button></span>
+            <span class="aht-target"><button class="aht-btn aht-btn--danger" value="reset">Reset calculator</button></span>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <footer class="site-footer"><div class="foot-inner"><span>© <span id="year"></span> Adam Hawk · Design &amp; Fabrication Tools</span><span><a href="https://www.adamhawk.com" target="_blank" rel="noopener">Artist Website</a> · <a href="https://www.instagram.com/adamhawk_/" target="_blank" rel="noopener">Instagram</a> · <a href="https://adamhawk-tools.com/">← All Tools</a></span></div></footer>
+    <script>
 (function(){
 "use strict";
 
@@ -427,6 +247,24 @@ if(!root)return;
 
 const $=id=>root.querySelector("#sc-"+id);
 
+const dimensionToggle=$("show-dimensions");
+function updateDimensionVisibility(){
+ $("dimensions").classList.toggle("hidden",!dimensionToggle.checked);
+}
+dimensionToggle.addEventListener("change",updateDimensionVisibility);
+updateDimensionVisibility();
+
+const settingsPreview=root.querySelector(".settings-preview");
+root.querySelector(".control-fields").addEventListener("focusin",function(event){
+ const field=event.target.closest(".field");
+ if(!field)return;
+ const preview=settingsPreview.getBoundingClientRect();
+ const bounds=field.getBoundingClientRect();
+ if(bounds.left<preview.right && bounds.top<preview.bottom && bounds.bottom>preview.top){
+  field.scrollIntoView({block:"center"});
+ }
+});
+
 const defaults={
  stock:1,
  tip:.25,
@@ -434,7 +272,7 @@ const defaults={
  turns:1.75,
  radius:.4,
  spacing:1,
- target:4.9
+ target:5.5
 };
 
 function number(id){
@@ -443,25 +281,56 @@ function number(id){
 
 function fmt(value,digits=3){
  return Number.isFinite(value)
-  ?value.toFixed(digits)+'"'
+  ?value.toFixed(digits)+"\u00A0in"
   :"—";
 }
+
+const resetDialog=$("reset-confirmation");
+
+$("reset").addEventListener("click",function(){
+ resetDialog.returnValue="";
+ resetDialog.showModal();
+});
+
+resetDialog.addEventListener("close",function(){
+ if(resetDialog.returnValue!=="reset")return;
+ Object.keys(defaults).forEach(function(id){
+  $(id).value=defaults[id];
+  $(id+"-r").value=defaults[id];
+ });
+
+ $("direction").value="outer";
+ $("sizing").value="diameter";
+
+ updateMode();
+});
 
 Object.keys(defaults).forEach(function(id){
  const input=$(id);
  const range=$(id+"-r");
 
+ function updateSlider(){
+  const fraction=(Number(range.value)-Number(range.min))/(Number(range.max)-Number(range.min));
+  range.parentElement.querySelector(".slider-fill").style.width=(fraction*100)+"%";
+  range.setAttribute("aria-valuetext",range.value+" "+range.dataset.unit);
+ }
+
  range.addEventListener("input",function(){
   input.value=range.value;
+  updateSlider();
   calculate();
  });
 
  input.addEventListener("input",function(){
   if(Number.isFinite(parseFloat(input.value))){
    range.value=input.value;
+   updateSlider();
   }
   calculate();
  });
+
+ $("reset-confirmation").addEventListener("close",updateSlider);
+ updateSlider();
 });
 
 function updateMode(){
@@ -486,21 +355,74 @@ function updateMode(){
 $("sizing").addEventListener("change",updateMode);
 $("direction").addEventListener("change",calculate);
 
-$("reset").addEventListener("click",function(){
- Object.keys(defaults).forEach(function(id){
-  $(id).value=defaults[id];
-  $(id+"-r").value=defaults[id];
+function drawDimensions(leftEdge,rightEdge,scale,startWidth,endWidth,orientation){
+ const svg=$("dimensions");
+ svg.replaceChildren();
+
+ function add(tag,attributes,content=""){
+  const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [name,value] of Object.entries(attributes))node.setAttribute(name,value);
+  node.textContent=content;
+  svg.append(node);
+ }
+
+ function line(x1,y1,x2,y2,className="dim-line"){
+  add("line",{x1,y1,x2,y2,class:className});
+ }
+
+ function arrow(x,y,dx,dy){
+  line(x,y,x+dx*10-dy*4,y+dy*10+dx*4);
+  line(x,y,x+dx*10+dy*4,y+dy*10-dx*4);
+ }
+
+ function label(x,y,text,rotation=0){
+  add("text",{x,y,transform:"rotate("+rotation+" "+x+" "+y+")"},text);
+ }
+
+ const outline=leftEdge.concat(rightEdge);
+ const xs=outline.map(point=>point[0]);
+ const ys=outline.map(point=>point[1]);
+ const left=Math.min(...xs);
+ const right=Math.max(...xs);
+ const top=Math.min(...ys);
+ const bottom=Math.max(...ys);
+ const width=fmt((right-left)/scale);
+ const height=fmt((bottom-top)/scale);
+
+ const dimensionY=top-60;
+ line(left,ys[xs.indexOf(left)]-8,left,dimensionY-7,"dim-extension");
+ line(right,ys[xs.indexOf(right)]-8,right,dimensionY-7,"dim-extension");
+ line(left,dimensionY,right,dimensionY);
+ arrow(left,dimensionY,1,0);
+ arrow(right,dimensionY,-1,0);
+ label((left+right)/2,dimensionY-9,width);
+
+ const dimensionX=left-80;
+ line(xs[ys.indexOf(top)]-8,top,dimensionX-7,top,"dim-extension");
+ line(xs[ys.indexOf(bottom)]-8,bottom,dimensionX-7,bottom,"dim-extension");
+ line(dimensionX,top,dimensionX,bottom);
+ arrow(dimensionX,top,0,1);
+ arrow(dimensionX,bottom,0,-1);
+ label(dimensionX-11,(top+bottom)/2,height,-90);
+
+ const last=leftEdge.length-1;
+ const ends=[
+  {a:leftEdge[0],b:rightEdge[0],name:orientation==="outer"?"Tip":"Start"},
+  {a:leftEdge[last],b:rightEdge[last],name:orientation==="outer"?"Start":"Tip"}
+ ].sort((a,b)=>(a.a[0]+a.b[0])-(b.a[0]+b.b[0]));
+ ends.forEach(({a,b,name},index)=>{
+  const x=(a[0]+b[0])/2;
+  const y=(a[1]+b[1])/2;
+  const column=index===0?225:675;
+  line(...a,...b,"dim-end");
+  line(x,y,column,622,"dim-leader");
+  add("circle",{cx:x,cy:y,r:4,class:"dim-anchor"});
+  label(column,658,name+" "+fmt(name==="Start"?startWidth:endWidth));
  });
-
- $("direction").value="outer";
- $("sizing").value="diameter";
-
- updateMode();
-});
-
-$("print").addEventListener("click",function(){
- window.print();
-});
+ svg.setAttribute("aria-label",
+  "Overall width "+width+", overall height "+height+
+  ", start width "+fmt(startWidth)+", tip width "+fmt(endWidth));
+}
 
 function drawScroll(points,totalLength,W,T,orientation,turns){
 
@@ -514,8 +436,6 @@ function drawScroll(points,totalLength,W,T,orientation,turns){
  const ch=canvas.height;
 
  ctx.clearRect(0,0,cw,ch);
- ctx.fillStyle="#fafafa";
- ctx.fillRect(0,0,cw,ch);
 
  if(points.length<2||totalLength<=0)return;
 
@@ -535,8 +455,8 @@ function drawScroll(points,totalLength,W,T,orientation,turns){
  const geometryHeight=Math.max(maxY-minY,.001);
 
  const scale=Math.min(
-  (cw-120)/geometryWidth,
-  (ch-140)/geometryHeight
+  (cw-160)/geometryWidth,
+  (ch-170)/geometryHeight
  );
 
  const centerX=(minX+maxX)/2;
@@ -545,30 +465,41 @@ function drawScroll(points,totalLength,W,T,orientation,turns){
  const sx=x=>cw/2+(x-centerX)*scale;
  const sy=y=>ch/2-(y-centerY)*scale;
 
- ctx.strokeStyle="#438691";
- ctx.lineCap="round";
- ctx.lineJoin="round";
-
- for(let i=1;i<points.length;i++){
-
-  const p=points[i-1];
-  const q=points[i];
-
-  const fraction=((p.s+q.s)/2)/totalLength;
-
-  const barWidth=orientation==="outer"
+ const leftEdge=[];
+ const rightEdge=[];
+ for(let i=0;i<points.length;i++){
+  const point=points[i];
+  const previous=points[Math.max(0,i-1)];
+  const next=points[Math.min(points.length-1,i+1)];
+  const dx=next.x-previous.x;
+  const dy=next.y-previous.y;
+  const magnitude=Math.hypot(dx,dy);
+  const fraction=point.s/totalLength;
+  const width=orientation==="outer"
    ?T+(W-T)*fraction
    :W+(T-W)*fraction;
-
-  ctx.beginPath();
-  ctx.lineWidth=Math.max(.5,barWidth*scale);
-  ctx.moveTo(sx(p.x),sy(p.y));
-  ctx.lineTo(sx(q.x),sy(q.y));
-  ctx.stroke();
+  const halfWidth=width/2;
+  const offsetX=-dy/magnitude*halfWidth;
+  const offsetY=dx/magnitude*halfWidth;
+  leftEdge.push([sx(point.x+offsetX),sy(point.y+offsetY)]);
+  rightEdge.push([sx(point.x-offsetX),sy(point.y-offsetY)]);
  }
 
+ // Connect the edges across each end to keep the cut perpendicular to the scroll.
+ ctx.beginPath();
+ ctx.moveTo(...leftEdge[0]);
+ for(const vertex of leftEdge.slice(1))ctx.lineTo(...vertex);
+ for(let i=rightEdge.length-1;i>=0;i--)ctx.lineTo(...rightEdge[i]);
+ ctx.closePath();
+ ctx.fillStyle="#8B968D";
+ ctx.fill();
+ ctx.strokeStyle=ctx.fillStyle;
+ ctx.lineWidth=4;
+ ctx.lineJoin="round";
+ ctx.stroke();
+
  // Inner-end marker.
- ctx.fillStyle="#438691";
+ ctx.fillStyle="#354239";
  ctx.beginPath();
  ctx.arc(
   sx(points[0].x),
@@ -577,14 +508,33 @@ function drawScroll(points,totalLength,W,T,orientation,turns){
  );
  ctx.fill();
 
- // Label.
- ctx.fillStyle="#555";
- ctx.font="20px Arial, sans-serif";
- ctx.fillText(
-  turns.toFixed(2)+" turns | "+
-  totalLength.toFixed(2)+'" centerline',
-  25,35
- );
+ const settingsContext=$("settings-canvas").getContext("2d");
+ settingsContext.clearRect(0,0,cw,ch);
+ settingsContext.drawImage(canvas,0,0);
+ drawDimensions(leftEdge,rightEdge,scale,W,T,orientation);
+
+ $("preview-label").textContent=
+  turns.toFixed(2)+" turns · "+totalLength.toFixed(2)+" in centerline";
+}
+
+function showOriginalStock(width,cutLength){
+ const widthLabel=fmt(width);
+ const sectionLabel=widthLabel+" × "+widthLabel;
+ $("stock-section").textContent=sectionLabel;
+ $("required-section").textContent=sectionLabel+" square";
+ $("stock-cut").textContent=fmt(cutLength)+" cut length";
+
+ // Both views use the same scale so the stock thickness matches.
+ const scale=Math.min(52/width,328/cutLength);
+ const thickness=width*scale;
+ const barLength=cutLength*scale;
+ for(const [id,center,viewWidth] of [["stock-cross",60,thickness],["stock-side",180,barLength]]){
+  const rect=$(id);
+  rect.setAttribute("x",center-viewWidth/2);
+  rect.setAttribute("y",36-thickness/2);
+  rect.setAttribute("width",viewWidth);
+  rect.setAttribute("height",thickness);
+ }
 }
 
 function calculate(){
@@ -603,7 +553,7 @@ function calculate(){
     turns<=0||r0<=0||allowance<0){
 
   $("warning").textContent=
-   "Enter valid dimensions. Tip width must not exceed starting stock width.";
+   "Enter valid dimensions. Tip width must not exceed taper start width.";
 
   return;
  }
@@ -664,10 +614,11 @@ function calculate(){
  );
 
  $("required").textContent=fmt(prepare);
+ showOriginalStock(W,prepare);
  $("theory").textContent=fmt(original);
  $("arc").textContent=fmt(length);
  $("diam").textContent=fmt(diameter);
- $("volume").textContent=volume.toFixed(3)+" in³";
+ $("volume").textContent=volume.toFixed(3)+"\u00A0in³";
  $("pitch").textContent=fmt(pitch);
 
  const warnings=[];
@@ -698,11 +649,10 @@ function calculate(){
  );
 }
 
+document.getElementById("year").textContent=new Date().getFullYear();
 updateMode();
 
 })();
 </script>
-
-<footer class="site-footer">© 2026 Adam Hawk. All rights reserved.</footer>
 </body>
 </html>

@@ -1,0 +1,232 @@
+.ah-shell.scroll-page {
+  --ink: #343437;
+  --charcoal-green: #354239;
+  --olive: #697C32;
+  --frame: #B9C7B9;
+  --separator-green: #D1E0D5;
+  --settings: #F8FBF9;
+  --gutter: clamp(20px, 5vw, 75px);
+  --page-width: 1320px;
+  --inset: 24px;
+  background: var(--color-paper);
+  color: var(--ink);
+  font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.scroll-page *, .scroll-page *::before, .scroll-page *::after { box-sizing: border-box; }
+.scroll-page :focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+.scroll-page .header-inner, .scroll-page main {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.scroll-page .site-header { background: var(--color-white); border-bottom: 3px solid var(--charcoal-green); }
+.scroll-page .header-inner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding-block: 21px;
+}
+.scroll-page .header-inner::before {
+  content: "";
+  position: absolute;
+  inset: 15px auto 15px var(--gutter);
+  width: 5px;
+  border-radius: 5px;
+  background: var(--color-salmon);
+}
+.scroll-page .brand { padding-left: 18px; font-size: 19px; font-weight: 800; letter-spacing: .075em; line-height: 1.3; text-decoration: none; }
+.scroll-page .brand span { display: block; margin-top: 4px; }
+.scroll-page .topnav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.scroll-page .topnav a { text-decoration: none; }
+
+.scroll-page main { padding-block: 31px 70px; }
+.scroll-page .eyebrow { margin: 0 0 10px; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+.ah-shell.scroll-page h1, .ah-shell.scroll-page h2, .ah-shell.scroll-page h3 {
+  font-family: inherit;
+  text-transform: none;
+  margin: 0;
+}
+.ah-shell.scroll-page h1 { font-size: clamp(31px, 4vw, 46px); letter-spacing: -.045em; font-weight: 800; }
+.scroll-page .intro { max-width: none; margin: 11px 0 24px; font-size: 14px; }
+.ah-shell.scroll-page .studio-shell h2, .ah-shell.scroll-page dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
+
+.scroll-page .studio-shell { border: 1px solid var(--frame); border-radius: 20px 20px 0 0; background: var(--color-white); }
+.scroll-page .visualization-heading, .scroll-page .controls-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.scroll-page .visualization-heading { padding: var(--inset); }
+.scroll-page .dimension-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target);
+  color: #505E53;
+  font-size: 12px;
+  cursor: pointer;
+}
+.scroll-page .dimension-toggle input { margin: 0; accent-color: var(--olive); }
+.scroll-page .visualization-heading p { margin: 0 0 6px; color: var(--olive); font-size: 12px; font-weight: 750; letter-spacing: .14em; }
+.scroll-page .viewport {
+  margin: 0 var(--inset) var(--inset);
+  border: 1px solid var(--frame);
+  background-color: var(--color-white);
+  background-image: linear-gradient(0deg, transparent 24px, rgba(168,229,185,.22) 25px),
+    linear-gradient(90deg, transparent 24px, rgba(168,229,185,.22) 25px);
+  background-size: 25px 25px;
+}
+.scroll-page .viewport figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; padding: 12px 16px 0; font-size: 12px; }
+.scroll-page canvas { display: block; width: min(100%, 520px); height: auto; margin-inline: auto; }
+
+.scroll-page .drawing { position: relative; width: min(100%, 600px); margin-inline: auto; }
+.scroll-page .drawing canvas { width: 100%; }
+.scroll-page .draft-dims { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.scroll-page .draft-dims line { stroke: #78857B; stroke-width: .8px; vector-effect: non-scaling-stroke; }
+.scroll-page .draft-dims .dim-extension { stroke: #A3ADA5; }
+.scroll-page .draft-dims .dim-leader { stroke: var(--charcoal-green); stroke-dasharray: 3 3; }
+.scroll-page .draft-dims .dim-anchor { fill: var(--charcoal-green); }
+.scroll-page .draft-dims text {
+  fill: #627066;
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  font-size: 21px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+.scroll-page .stock-views {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 12px 10px 14px;
+  text-align: center;
+  font-size: 12px;
+}
+.scroll-page .stock-views svg { display: block; width: 100%; height: auto; }
+.scroll-page .stock-views rect { fill: #B6BDB5; stroke: #566359; vector-effect: non-scaling-stroke; }
+.scroll-page .stock-views > div { min-width: 0; }
+.scroll-page .metric strong { display: block; }
+
+.scroll-page .results {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  border-top: 3px solid var(--olive);
+  background: var(--separator-green);
+}
+.scroll-page .metric { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-width: 0; padding: 15px 16px; background: #ECF2EE; }
+.scroll-page .metric.primary { background: #F0F5D4; }
+.scroll-page .metric span { font-size: 12px; line-height: 1.35; }
+.scroll-page .metric strong { font-size: clamp(16px, 1.8vw, 21px); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; letter-spacing: -.02em; }
+.scroll-page .warning-row {
+  display: grid;
+  padding: 10px var(--inset);
+  font-size: 13px;
+  color: #8C4425;
+}
+.scroll-page .warning-row > * { grid-area: 1 / 1; margin: 0; max-width: none; }
+.scroll-page .warning-reserve { visibility: hidden; }
+
+.scroll-page .controls { padding: 22px var(--inset) 23px; border-top: 1px solid var(--separator-green); background: var(--settings); }
+.scroll-page .controls-head { margin-bottom: 17px; }
+.scroll-page .controls-layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr);
+  gap: 24px;
+  align-items: start;
+}
+.scroll-page .settings-preview {
+  position: sticky;
+  top: 12px;
+  z-index: 1;
+  margin: 0;
+}
+.scroll-page .settings-preview figcaption { font-weight: 700; }
+.scroll-page .settings-preview canvas { width: auto; max-width: 100%; max-height: 38vh; }
+.scroll-page .control-fields { min-width: 0; }
+.ah-shell.scroll-page .control-group h3 { margin: 0 0 12px; text-transform: uppercase; font-size: 12px; font-weight: 800; letter-spacing: .075em; }
+.scroll-page .control-group + .control-group { border-top: 1px solid var(--separator-green); margin-top: 18px; padding-top: 16px; }
+.scroll-page .control-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.scroll-page .field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 650; }
+.scroll-page .pair { display: flex; align-items: center; gap: 10px; }
+.scroll-page .field input, .scroll-page .field select { min-height: var(--target); color: inherit; font: inherit; font-size: 13px; }
+.scroll-page .field input[type=number], .scroll-page .field select { min-width: 0; padding: 6px 8px; border: 1px solid #C4D5C8; border-radius: 4px; background: var(--color-white); }
+.scroll-page .field input[type=number] { width: 76px; text-align: right; }
+.scroll-page .field select { width: 100%; }
+.scroll-page .note { max-width: none; margin: 14px 0 0; font-size: 12px; }
+.scroll-page .hidden { display: none; }
+
+.scroll-page .slider-rail { position: relative; flex: 1; min-width: 0; height: var(--target); }
+.scroll-page .slider-track { position: absolute; inset: 21px 4.5px auto; height: 2px; border-radius: 999px; overflow: hidden; background: #CFD3CB; pointer-events: none; }
+.scroll-page .slider-fill { display: block; height: 100%; background: var(--olive); border-radius: inherit; }
+.scroll-page .slider-rail input { appearance: none; position: relative; display: block; width: 100%; margin: 0; background: transparent; cursor: pointer; }
+.scroll-page .slider-rail input::-webkit-slider-runnable-track { height: 2px; background: transparent; }
+.scroll-page .slider-rail input::-moz-range-track { height: 2px; background: transparent; }
+.scroll-page .slider-rail input::-webkit-slider-thumb {
+  appearance: none;
+  width: 9px;
+  height: 24px;
+  margin-top: -11px;
+  border: 1px solid #505950;
+  border-radius: 3px;
+  background: var(--color-sour-apple);
+}
+.scroll-page .slider-rail input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 9px;
+  height: 24px;
+  border: 1px solid #505950;
+  border-radius: 3px;
+  background: var(--color-sour-apple);
+}
+
+.scroll-page .site-footer { padding: 22px 25px; border-top: 3px solid var(--olive); background: var(--color-white); font-size: 12px; }
+.scroll-page .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; max-width: 1164px; margin-inline: auto; }
+.scroll-page .site-footer a { text-decoration: none; }
+.scroll-page .site-footer a:hover { text-decoration: underline; }
+.scroll-page dialog { width: calc(100% - 40px); max-width: 440px; padding: 24px; border: 1px solid #939B91; border-radius: 3px; background: var(--color-white); color: var(--ink); }
+.scroll-page dialog::backdrop { background: rgba(52,52,55,.25); }
+.scroll-page dialog p { margin: 12px 0 24px; }
+.scroll-page .reset-dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 1050px) {
+  .scroll-page .results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .scroll-page .controls-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .scroll-page .settings-preview { top: 0; }
+  .scroll-page .settings-preview figcaption { padding: 6px 10px 0; }
+  .scroll-page .settings-preview canvas { height: min(140px, 24dvh); }
+  .scroll-page .field :is(input, select) { scroll-margin-block-start: min(180px, calc(24dvh + 40px)); }
+}
+@media (max-width: 600px) {
+  .ah-shell.scroll-page { --inset: 16px; }
+  .scroll-page .topnav { padding-left: 18px; gap: 8px 14px; }
+  .scroll-page .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scroll-page .metric { padding: 12px; }
+  .scroll-page .draft-dims text { font-size: 31px; }
+}
+@media (max-width: 480px) {
+  .scroll-page .control-grid { grid-template-columns: 1fr; }
+  .scroll-page .draft-dims text { font-size: 36px; }
+}
+@media print {
+  .scroll-page .site-header, .scroll-page .site-footer, .scroll-page .use-notice,
+  .scroll-page #sc-reset, .scroll-page .settings-preview, .scroll-page .dimension-toggle { display: none; }
+  .ah-shell.scroll-page { background: white; }
+  .scroll-page main { max-width: none; padding: 0; }
+  .scroll-page .drawing { width: min(100%, 390px); }
+  .scroll-page .controls-layout { display: block; }
+  .scroll-page .viewport, .scroll-page .results, .scroll-page .control-group { break-inside: avoid; }
+}
