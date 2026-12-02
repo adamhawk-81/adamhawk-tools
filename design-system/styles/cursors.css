@@ -2,16 +2,17 @@
 @media (any-pointer: fine) {
   [data-cursor-workspace],
   [data-cursor-workspace] svg {
-    cursor: url("../assets/cursors/arrow.svg") 0 0, default;
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2215%22%20viewBox%3D%22275%20322%2030%2045%22%3E%3Cpath%20d%3D%22M275.68%20322.95%20276.58%20366.61%20288.69%20356.84%20304.23%20355.99%20275.68%20322.95%22%20fill%3D%22%23FF8C74%22%20stroke%3D%22%23000000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 0 0, default;
   }
+  [data-cursor-workspace="3d"] svg:active,
   [data-cursor-workspace].cursor-orbit-held,
   [data-cursor-workspace].cursor-orbit-held svg,
   [data-cursor-workspace].cursor-orbit-held svg:active {
-    cursor: url("../assets/cursors/arrow-held.svg") 0 0, grabbing;
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2215%22%20viewBox%3D%22275%20322%2030%2045%22%3E%3Cpath%20d%3D%22M275.68%20322.95%20276.58%20366.61%20288.69%20356.84%20304.23%20355.99%20275.68%20322.95%22%20fill%3D%22%23C85F4C%22%20stroke%3D%22%23000000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 0 0, default;
   }
   [data-cursor-workspace] button:not(:disabled):not([aria-disabled="true"]):hover,
   [data-cursor-workspace] .aht-target:has(button:not(:disabled):not([aria-disabled="true"])):hover {
-    cursor: url("../assets/cursors/pointing-hand.svg") 3 2, pointer;
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2218%22%20viewBox%3D%22472%20294%2040%2060%22%3E%3Cpath%20d%3D%22M504.67%2C319.32c-2.57-.23-3.04%2C2.02-3.04%2C2.02v-1.84c0-.83-.44-3.51-3.16-3.78-2.17-.22-3.73%2C1.07-3.81%2C2.8.13-3.69-.84-5.57-3.35-5.64s-4%2C1.92-4.01%2C4.86v-14.88c0-2.13-1.72-3.86-3.86-3.86h0c-2.14%2C0-3.87%2C1.73-3.86%2C3.87v23.06c0%2C.24-.34.31-.43.08l-1.07-2.59c-.77-1.85-2.88-2.75-4.74-2.02h0c-1.98.78-2.89%2C3.06-1.99%2C4.98l6.9%2C14.77s4.85%2C8.52%2C14.51%2C8.52c6.87%2C0%2C10.56-3.35%2C12.51-6.46%2C1.31-2.09%2C2.01-4.5%2C2.2-6.95.25-3.32.8-10.35.8-11.92%2C0-2.76-1.24-4.8-3.59-5.01Z%22%20fill%3D%22%23FF8C74%22%20stroke%3D%22%23000000%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, pointer;
   }
   [data-cursor-workspace] input:not([type]),
   [data-cursor-workspace] input[type="text"],
