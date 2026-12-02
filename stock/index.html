@@ -1,180 +1,77 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#438691"><title>Stock Drawing Calculator | Adam Hawk Tools</title><style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#263338;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55}a{color:inherit}header{position:relative;border-bottom:3px solid #438691}.header-inner{max-width:1320px;margin:auto;padding:21px clamp(44px,5vw,82px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.header-inner:before{content:"";position:absolute;left:12px;top:19px;bottom:19px;width:4px;background:#438691;border-radius:8px}.brand{font-size:19px;font-weight:800;letter-spacing:.075em;text-decoration:none;line-height:1.3}.brand span{display:block;font-size:11px;font-weight:500;letter-spacing:.15em;color:#62767c;margin-top:4px}.topnav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.topnav a{font-size:13px;text-decoration:none;font-weight:600;color:#3d5055}.topnav a:hover{color:#438691}.site-main{max-width:1320px;margin:auto;padding:44px clamp(44px,5vw,82px) 86px}#drawing-tool{font:15px "Helvetica Neue",Helvetica,Arial,sans-serif;color:#263338;background:#fff}#drawing-tool p{color:#62767c;line-height:1.6;font-size:14px;margin:8px 0}#drawing-tool .tool-intro{padding:26px 0 27px;border-bottom:1px solid #d5e0e2;margin-bottom:25px}#drawing-tool .eyebrow{position:relative;display:inline-block;padding-left:17px;color:#365c63;font-size:11px;font-weight:800;letter-spacing:.17em;margin:0 0 11px}#drawing-tool .eyebrow:before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:5px;background:#438691;border-radius:5px}#drawing-tool .stock-title{font-size:clamp(31px,5vw,49px);font-weight:800;letter-spacing:-.052em;line-height:1.13;margin:0}#drawing-tool .stock-title span{color:#438691}#drawing-tool .tool-intro .stock-intro{max-width:720px;margin:15px 0 0;font-size:15px}#drawing-tool .dt-lesson{background:#f7fafb;border:1px solid #d5e0e2;border-radius:14px;padding:30px 32px 26px;margin:38px 0 26px}#drawing-tool .dt-lesson h3{font-size:clamp(23px,3vw,31px);font-weight:800;letter-spacing:-.025em;color:#293e44;margin:0 0 20px}#drawing-tool .dt-lesson h4{font-size:15px;font-weight:700;letter-spacing:.015em;border-top:1px solid #cbd8da;padding:18px 0 12px;margin:28px 0 8px}#drawing-tool .dt-lesson h4:before{content:"";display:inline-block;width:5px;height:19px;background:#438691;border-radius:8px;vertical-align:-4px;margin-right:12px}#drawing-tool .dt-formula{background:#f1f6f6;border-left:4px solid #438691;border-radius:0 12px 12px 0;text-align:left;padding:22px 24px;font-weight:650;margin:12px 0;font-size:clamp(16px,3vw,22px);overflow-x:auto}#drawing-tool .dt-example{background:#fff;border:1px solid #cbd8da;border-top:4px solid #438691;border-radius:10px;padding:22px 25px;margin:12px 0}#drawing-tool .dt-lesson details{border-top:1px solid #d5e0e2;padding-top:14px;margin-top:20px}#drawing-tool .dt-lesson summary{cursor:pointer;font-weight:650;color:#316a73}#drawing-tool .dt-lesson table{border-collapse:collapse;width:100%;font-size:14px}#drawing-tool .dt-lesson th,#drawing-tool .dt-lesson td{border-bottom:1px solid #d5e0e2;text-align:left;padding:9px 8px}#drawing-tool .dt-lesson th{background:#f1f6f6}#drawing-tool .dt-muted,#drawing-tool .dt-note{font-size:12px;color:#62767c}#drawing-tool .dt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}#drawing-tool .dt-panel{border:1px solid #aebec1;border-radius:14px;overflow:hidden;background:#fff;padding:22px;min-width:0}#drawing-tool .dt-panel h3{font-size:17px;font-weight:800;color:#293e44;position:relative;padding-left:15px;margin:0 0 18px}#drawing-tool .dt-panel h3:before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:6px;background:#438691}#drawing-tool .dt-panel h3:not(:first-child){margin-top:28px}#drawing-tool .dt-field{margin-bottom:17px}#drawing-tool label{display:block;font-size:13px;font-weight:600;margin:17px 0 7px}#drawing-tool select,#drawing-tool input[type=number]{width:100%;background:#fff;border:1px solid #c9d6d9;border-radius:7px;color:#263338;padding:9px;font:inherit}#drawing-tool .dt-pair{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px;align-items:center}#drawing-tool input[type=range]{width:100%;accent-color:#438691;cursor:pointer}#drawing-tool .dt-actions{display:flex;gap:10px;margin-top:10px}#drawing-tool button{border:2px solid #438691;background:#438691;color:#fff;padding:12px 18px;border-radius:9px;cursor:pointer;font:inherit;font-weight:800}#drawing-tool button:hover{background:#316a73}#drawing-tool button.dt-secondary{background:#438691;color:#fff;border-color:#438691}#drawing-tool .dt-results{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0}#drawing-tool .dt-result{padding:15px 10px;border-bottom:1px solid #d5e0e2;min-width:0;background:#fff}#drawing-tool .dt-result small{display:block;font-size:12px;color:#62767c}#drawing-tool .dt-result strong{display:block;font-size:21px;font-weight:800;margin-top:6px;overflow-wrap:anywhere}#drawing-tool .dt-result.primary strong{color:#438691}#drawing-tool .dt-view{margin:16px 0;padding:0;background:transparent}#drawing-tool .dt-view-title{font-size:12px;font-weight:700;margin:16px 0 6px;color:#263338}#drawing-tool svg{width:100%;height:auto;display:block;background:#172126;border:1px solid #334147;border-bottom:4px solid #438691;border-radius:12px}#drawing-tool svg text{fill:#d4e5e8}#drawing-tool svg line{stroke:#40535a}#drawing-tool svg rect,#drawing-tool svg circle,#drawing-tool svg polygon{fill:#438691;stroke:#9dc8d0}#drawing-tool .dt-error{font-size:13px;color:#a34e20;min-height:18px}#drawing-tool input:focus-visible,#drawing-tool select:focus-visible,#drawing-tool button:focus-visible{outline:2px solid #438691;outline-offset:2px}footer{border-top:5px solid #293d43;padding:24px 28px 35px;color:#687a80;font-size:12px}.footer-inner{max-width:1156px;margin:auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:#438691;text-decoration:none}@media(max-width:780px){#drawing-tool .dt-lesson{padding:23px 19px}.site-main{padding:28px 24px 60px}.header-inner{padding-left:24px;padding-right:24px}#drawing-tool .dt-grid{grid-template-columns:1fr}#drawing-tool .dt-panel{padding:17px}}@media(max-width:600px){.header-inner{padding:19px;gap:12px}.header-inner:before{left:5px;top:16px;bottom:16px}.topnav{gap:14px}}@media(max-width:440px){.site-main{padding:24px 20px 52px}.header-inner{padding-left:20px;padding-right:20px}#drawing-tool .dt-pair{grid-template-columns:minmax(0,1fr) 82px}}</style><style id="homepage-flat-visualization-standard">
-/* Homepage standard: flat outlined surfaces, no drop shadows. */
-#drawing-tool .dt-view,
-#drawing-tool .dt-view svg,
-#drawing-tool .dt-panel,
-#drawing-tool .dt-lesson {
-  box-shadow: none !important;
-  filter: none !important;
-}
-#drawing-tool .dt-view {
-  background: transparent;
-  border: 0;
-  padding: 0;
-}
-#drawing-tool .dt-view svg {
-  box-shadow: none !important;
-  filter: none !important;
-  border: 1px solid #334147;
-  border-bottom: 4px solid #438691;
-  border-radius: 12px 12px 0 0;
-}
-</style>
-<style id="homepage-design-system-alignment">
-/* Matches the approved homepage's Nazel/industrial visual language. */
-:root { --teal:#438691; --ink:#202c30; --muted:#64777b; --line:#bfcdd0; }
-body { color:var(--ink); }
-header { background:#e9eeee; border-bottom:5px solid #28383d; }
-.header-inner { min-height:96px; }
-.header-inner:before { width:5px; left:10px; top:15px; bottom:15px; border-radius:5px; }
-.brand { font-weight:850; letter-spacing:.14em; }
-.brand span { font-weight:650; letter-spacing:.22em; }
-.topnav a { font-weight:750; text-transform:uppercase; letter-spacing:.065em; font-size:11px; }
-#drawing-tool .eyebrow { color:#438691 !important; letter-spacing:.17em; }
-#drawing-tool .dt-panel { background:#fdfefe; border:1px solid #aebec1; border-radius:13px 13px 0 0; box-shadow:none; }
-#drawing-tool .dt-panel h3 { font-weight:800; }
-#drawing-tool .dt-lesson { border-color:#bfcdd0; box-shadow:none; }
-#drawing-tool .dt-view, #drawing-tool .dt-view svg { box-shadow:none!important; filter:none!important; }
-#drawing-tool svg { border-radius:12px 12px 0 0; background:#172126; border-bottom:4px solid var(--teal); }
-#drawing-tool button { border-radius:3px; text-transform:uppercase; letter-spacing:.045em; font-size:12px; box-shadow:none; }
-#drawing-tool .dt-formula { border-radius:0 12px 0 0; }
-#drawing-tool .dt-example { border-radius:10px 10px 0 0; }
-#drawing-tool .dt-view-title { color:#62767c; }
-footer { border-top:5px solid #293d43; }
-@media(max-width:600px) { .header-inner:before { left:4px; } #drawing-tool .dt-panel { border-radius:10px 10px 0 0; } }
-</style>
-</head><body><header><div class="header-inner"><a class="brand" href="/">ADAM HAWK<span>DESIGN &amp; FABRICATION TOOLS</span></a><nav class="topnav"><a href="/">← All Tools</a><a href="https://adamhawk.com" target="_blank" rel="noopener">Artist Website ↗</a></nav></div></header><main class="site-main"><div id="drawing-tool"><div class="tool-intro"><p class="eyebrow">FORGING CALCULATORS / STOCK DRAWING</p>
-<h1 class="stock-title">Stock Drawing <span>Calculator</span></h1>
-<p class="stock-intro">Calculate how stock length changes when forging between square, rectangular, round, and octagonal cross-sections using conservation of volume.</p></div>
-
-<section class="dt-lesson">
-<h3>How the Calculation Works</h3>
-<p>When forging steel from one cross-sectional size to another, the material changes shape, but its total volume remains approximately the same. As the cross-sectional area decreases, the length increases. This is the principle of <strong>conservation of volume</strong>.</p>
-
-<h4>1. Calculate the starting volume</h4>
-<p>For square or rectangular stock, multiply width, height (thickness), and length:</p>
-<div class="dt-formula">W × H × L = V</div>
-<p><strong>W</strong> = width; <strong>H</strong> = height (thickness); <strong>L</strong> = length; <strong>V</strong> = volume.</p>
-<div class="dt-example">
-<p><strong>Example:</strong> A 1" × 1" square bar, 4" long:</p>
-<p>1" × 1" × 4" = <strong>4 in³</strong></p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Stock Drawing Calculator | Adam Hawk Tools</title>
+  <link rel="stylesheet" href="../design-system/styles/tokens.css">
+  <link rel="stylesheet" href="../design-system/styles/components.css">
+  <link rel="stylesheet" href="../design-system/styles/buttons.css">
+  <link rel="stylesheet" href="calculator.css">
+  <link rel="stylesheet" href="../design-system/styles/navigation.css">
+  <script src="calculator.js" defer></script>
+</head>
+<body class="ah-shell stock-page">
+  <a class="ah-skip" href="#main">Skip to calculator</a>
+  <header class="stock-header">
+    <div class="stock-container header-inner">
+      <a class="brand" href="https://adamhawk-tools.com/">ADAM HAWK<span>Design &amp; Fabrication Tools</span></a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="https://adamhawk-tools.com/">← All Tools</a>
+        <a href="https://www.adamhawk.com" target="_blank" rel="noopener">Artist Website</a>
+        <a href="https://www.instagram.com/adamhawk_/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="stock-container" tabindex="-1">
+    <div id="drawing-tool">
+      <div class="tool-intro">
+        <p class="dt-category">Forging Calculators / Stock Geometry</p>
+        <h1>Stock Drawing Calculator</h1>
+        <p>Calculate how length changes when forging between square, rectangular, round, and octagonal cross-sections. All dimensions are in inches.</p>
+      </div>
+<div class="dt-workspace">
+<section aria-labelledby="dt-visual-title">
+  <div class="dt-visual-heading">
+    <p>Live geometry</p>
+    <h2 id="dt-visual-title">Stock visualization</h2>
+  </div>
+  <div class="dt-views">
+<div class="dt-view">
+<div class="dt-view-title">Cross-sections, relative scale</div>
+<svg data-geometry viewBox="0 0 520 205" role="img" aria-label="Starting and finished cross sections drawn to the same scale">
+<line x1="260" y1="14" x2="260" y2="173" stroke="#929B93"/>
+<g id="dt-from-drawing">
+<rect id="dt-from-rect" fill="#B6BDB5" stroke="#566359" stroke-width="2"/>
+<circle id="dt-from-circle" fill="#B6BDB5" stroke="#566359" stroke-width="2"/>
+<polygon id="dt-from-oct" fill="#B6BDB5" stroke="#566359" stroke-width="2"/>
+</g>
+<g id="dt-to-drawing">
+<rect id="dt-to-rect" fill="#B6BDB5" stroke="#566359" stroke-width="2"/>
+<circle id="dt-to-circle" fill="#B6BDB5" stroke="#566359" stroke-width="2"/>
+<polygon id="dt-to-oct" fill="#B6BDB5" stroke="#566359" stroke-width="2"/>
+</g>
+<text x="130" y="187" font-size="24" fill="#354239" text-anchor="middle">Starting</text>
+<text x="390" y="187" font-size="24" fill="#354239" text-anchor="middle">Finished</text>
+</svg>
 </div>
 
-<h4>2. Conservation of volume</h4>
-<p>During forging, the steel is redistributed rather than intentionally removed. Ignoring material loss, the original and finished volumes are equal:</p>
-<div class="dt-formula">V<sub>starting</sub> = V<sub>finished</sub></div>
-
-<h4>3. Calculate the finished length</h4>
-<p>Divide the original volume by the finished cross-sectional area (<strong>A</strong>):</p>
-<div class="dt-formula">L<sub>finished</sub> = V<sub>starting</sub> ÷ A<sub>finished</sub></div>
-<div class="dt-example">
-<p><strong>Example:</strong> Forge a 1" square bar, 4" long, into a ¾" square bar.</p>
-<p>Finished area: 0.75" × 0.75" = <strong>0.5625 in²</strong></p>
-<p>Finished length: 4 in³ ÷ 0.5625 in² = <strong>7.111"</strong></p>
-<p>The bar increases from 4" to approximately 7.111", a <strong>77.8% increase</strong> in length.</p>
+<div class="dt-view">
+<div class="dt-view-title">Length comparison, schematic bars</div>
+<svg data-geometry viewBox="0 0 520 155" role="img" aria-label="Comparison of starting and finished lengths">
+<text x="18" y="22" font-size="20" fill="#354239">Starting</text>
+<rect id="dt-start-bar" x="18" y="29" height="28" fill="#B6BDB5" stroke="#566359"/>
+<text id="dt-start-bar-label" x="18" y="76" font-size="20" fill="#354239"></text>
+<text x="18" y="97" font-size="20" fill="#354239">Finished</text>
+<rect id="dt-end-bar" x="18" y="104" height="28" fill="#B6BDB5" stroke="#566359"/>
+<text id="dt-end-bar-label" x="18" y="152" font-size="20" fill="#354239"></text>
+</svg>
 </div>
 
-<details>
-<summary>Additional reference: stock shapes and material allowance</summary>
-<h4>4. Cross-sectional area formulas</h4>
-<p>For shapes other than squares and rectangles, calculate the cross-sectional area first, then multiply it by length to find volume: <strong>V = A × L</strong>.</p>
-<table>
-<thead><tr><th>Stock shape</th><th>Cross-sectional area (A)</th></tr></thead>
-<tbody>
-<tr><td>Square</td><td>W²</td></tr>
-<tr><td>Rectangle</td><td>W × H</td></tr>
-<tr><td>Round</td><td>π × D² ÷ 4</td></tr>
-<tr><td>Regular octagon</td><td>2 × (√2 − 1) × F²</td></tr>
-</tbody>
-</table>
-<p class="dt-muted"><strong>D</strong> = diameter; <strong>F</strong> = distance across flats of a regular octagon.</p>
 
-<h4>5. Accounting for material loss</h4>
-<p>Scale, cleanup, and finishing may reduce the amount of usable steel. The calculator can add an extra percentage of starting stock:</p>
-<div class="dt-formula">L<sub>prepare</sub> = L<sub>required</sub> × (1 + P ÷ 100)</div>
-<p><strong>P</strong> = additional material allowance (%). For a theoretical starting length of 4" and a 5% allowance:</p>
-<div class="dt-example"><p>4" × 1.05 = <strong>4.200"</strong> to prepare.</p></div>
-</details>
-
-<p class="dt-muted"><strong>Important:</strong> These are theoretical calculations for uniform cross-sections. Actual forging may produce scale loss, uneven deformation, and dimensional variation.</p>
-</section>
-
-<p>Explore how stock length changes when forging between square, rectangular, round, and octagonal cross-sections. All dimensions are in inches.</p>
-
-<div class="dt-grid">
-<section class="dt-panel">
-<h3>Starting Stock</h3>
-<div class="dt-field">
-<label for="dt-from-shape">Cross-section shape</label>
-<select id="dt-from-shape">
-<option value="square" selected>Square</option>
-<option value="rectangle">Rectangle</option>
-<option value="round">Round</option>
-<option value="octagon">Octagon</option>
-</select>
-</div>
-<div class="dt-field">
-<label id="dt-from-size-label" for="dt-from-size">Side width (in)</label>
-<div class="dt-pair">
-<input id="dt-from-size-r" type="range" min="0.125" max="4" step="0.0625" value="1">
-<input id="dt-from-size" type="number" min="0.001" step="0.0625" value="1">
-</div>
-</div>
-<div class="dt-field" id="dt-from-height-row">
-<label for="dt-from-height">Height (in, rectangle only)</label>
-<div class="dt-pair">
-<input id="dt-from-height-r" type="range" min="0.125" max="4" step="0.0625" value="1">
-<input id="dt-from-height" type="number" min="0.001" step="0.0625" value="1">
-</div>
-</div>
-<div class="dt-field">
-<label for="dt-from-length">Starting length (in)</label>
-<div class="dt-pair">
-<input id="dt-from-length-r" type="range" min="0.25" max="36" step="0.25" value="4">
-<input id="dt-from-length" type="number" min="0.001" step="0.25" value="4">
-</div>
-</div>
-
-<h3>Finished Stock</h3>
-<div class="dt-field">
-<label for="dt-to-shape">Cross-section shape</label>
-<select id="dt-to-shape">
-<option value="square" selected>Square</option>
-<option value="rectangle">Rectangle</option>
-<option value="round">Round</option>
-<option value="octagon">Octagon</option>
-</select>
-</div>
-<div class="dt-field">
-<label id="dt-to-size-label" for="dt-to-size">Side width (in)</label>
-<div class="dt-pair">
-<input id="dt-to-size-r" type="range" min="0.125" max="4" step="0.0625" value="0.75">
-<input id="dt-to-size" type="number" min="0.001" step="0.0625" value="0.75">
-</div>
-</div>
-<div class="dt-field" id="dt-to-height-row">
-<label for="dt-to-height">Height (in, rectangle only)</label>
-<div class="dt-pair">
-<input id="dt-to-height-r" type="range" min="0.125" max="4" step="0.0625" value="0.75">
-<input id="dt-to-height" type="number" min="0.001" step="0.0625" value="0.75">
-</div>
-</div>
-<div class="dt-field">
-<label for="dt-allowance">Extra material allowance (%)</label>
-<div class="dt-pair">
-<input id="dt-allowance-r" type="range" min="0" max="25" step="1" value="0">
-<input id="dt-allowance" type="number" min="0" max="100" step="1" value="0">
-</div>
-</div>
-<div class="dt-actions">
-<button type="button" id="dt-reset" class="dt-secondary">Reset</button>
-</div>
-</section>
-
-<section class="dt-panel">
-<h3>Calculated Results</h3>
-<div class="dt-error" id="dt-error" role="status"></div>
-<div class="dt-results">
+  </div>
+<div class="dt-results" role="group" aria-label="Calculated results">
 <div class="dt-result primary"><small>Finished length</small><strong id="dt-finished-length">7.111 in</strong></div>
 <div class="dt-result"><small>Length change</small><strong id="dt-length-change">+77.8%</strong></div>
 <div class="dt-result"><small>Starting area</small><strong id="dt-from-area">1.000 in²</strong></div>
@@ -183,202 +80,132 @@ footer { border-top:5px solid #293d43; }
 <div class="dt-result"><small>Starting length for target with allowance</small><strong id="dt-with-allowance">4.000 in</strong></div>
 </div>
 
-<div class="dt-view">
-<div class="dt-view-title">Cross-sections, relative scale</div>
-<svg viewBox="0 0 520 205" role="img" aria-label="Starting and finished cross sections drawn to the same scale">
-<line x1="260" y1="14" x2="260" y2="173" stroke="#40535a"/>
-<g id="dt-from-drawing">
-<rect id="dt-from-rect" fill="#438691" stroke="#9dc8d0" stroke-width="2"/>
-<circle id="dt-from-circle" fill="#438691" stroke="#9dc8d0" stroke-width="2"/>
-<polygon id="dt-from-oct" fill="#438691" stroke="#9dc8d0" stroke-width="2"/>
-</g>
-<g id="dt-to-drawing">
-<rect id="dt-to-rect" fill="#438691" stroke="#9dc8d0" stroke-width="2"/>
-<circle id="dt-to-circle" fill="#438691" stroke="#9dc8d0" stroke-width="2"/>
-<polygon id="dt-to-oct" fill="#438691" stroke="#9dc8d0" stroke-width="2"/>
-</g>
-<text x="130" y="187" font-size="13" fill="#d4e5e8" text-anchor="middle">Starting</text>
-<text x="390" y="187" font-size="13" fill="#d4e5e8" text-anchor="middle">Finished</text>
-</svg>
+
+  <div class="dt-error" id="dt-error" role="status"></div>
+</section>
+<section class="dt-controls" aria-labelledby="dt-controls-title">
+  <div class="dt-controls-head">
+    <h2 id="dt-controls-title">Dimensions &amp; stock settings</h2>
+
+<button type="button" id="dt-reset" class="aht-btn aht-btn--danger">Reset calculator</button>
 </div>
 
-<div class="dt-view">
-<div class="dt-view-title">Length comparison, schematic bars</div>
-<svg viewBox="0 0 520 155" role="img" aria-label="Comparison of starting and finished lengths">
-<text x="10" y="18" font-size="12" fill="#d4e5e8">Starting</text>
-<rect id="dt-start-bar" x="10" y="29" height="28" fill="#438691" stroke="#9dc8d0"/>
-<text id="dt-start-bar-label" x="10" y="72" font-size="12" fill="#d4e5e8"></text>
-<text x="10" y="93" font-size="12" fill="#d4e5e8">Finished</text>
-<rect id="dt-end-bar" x="10" y="104" height="28" fill="#438691" stroke="#9dc8d0"/>
-<text id="dt-end-bar-label" x="10" y="148" font-size="12" fill="#d4e5e8"></text>
-</svg>
+  </div>
+  <div class="dt-stock-groups">
+    <fieldset>
+      <legend>Starting stock</legend>
+      <div class="dt-fields">
+
+
+<div class="dt-field">
+<label class="ah-label" for="dt-from-shape">Cross-section shape</label>
+<select class="ah-input" id="dt-from-shape">
+<option value="square" selected>Square</option>
+<option value="rectangle">Rectangle</option>
+<option value="round">Round</option>
+<option value="octagon">Octagon</option>
+</select>
+</div>
+<div class="dt-field">
+<label class="ah-label" id="dt-from-size-label" for="dt-from-size">Side width (in)</label>
+<div class="dt-pair">
+<span class="dt-range"><span class="dt-track" aria-hidden="true"><span class="dt-fill"></span></span><input id="dt-from-size-r" type="range" min="0.125" max="4" step="0.0625" value="1"></span>
+<span class="dt-number"><input class="ah-input" id="dt-from-size" type="number" min="0.001" step="0.0625" value="1"><span aria-hidden="true">in</span></span>
+</div>
+</div>
+<div class="dt-field" id="dt-from-height-row">
+<label class="ah-label" for="dt-from-height">Height (in, rectangle only)</label>
+<div class="dt-pair">
+<span class="dt-range"><span class="dt-track" aria-hidden="true"><span class="dt-fill"></span></span><input id="dt-from-height-r" type="range" min="0.125" max="4" step="0.0625" value="1"></span>
+<span class="dt-number"><input class="ah-input" id="dt-from-height" type="number" min="0.001" step="0.0625" value="1"><span aria-hidden="true">in</span></span>
+</div>
+</div>
+<div class="dt-field">
+<label class="ah-label" for="dt-from-length">Starting length (in)</label>
+<div class="dt-pair">
+<span class="dt-range"><span class="dt-track" aria-hidden="true"><span class="dt-fill"></span></span><input id="dt-from-length-r" type="range" min="0.25" max="36" step="0.25" value="4"></span>
+<span class="dt-number"><input class="ah-input" id="dt-from-length" type="number" min="0.001" step="0.25" value="4"><span aria-hidden="true">in</span></span>
+</div>
 </div>
 
+
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Finished stock</legend>
+      <div class="dt-fields">
+
+<div class="dt-field">
+<label class="ah-label" for="dt-to-shape">Cross-section shape</label>
+<select class="ah-input" id="dt-to-shape">
+<option value="square" selected>Square</option>
+<option value="rectangle">Rectangle</option>
+<option value="round">Round</option>
+<option value="octagon">Octagon</option>
+</select>
+</div>
+<div class="dt-field">
+<label class="ah-label" id="dt-to-size-label" for="dt-to-size">Side width (in)</label>
+<div class="dt-pair">
+<span class="dt-range"><span class="dt-track" aria-hidden="true"><span class="dt-fill"></span></span><input id="dt-to-size-r" type="range" min="0.125" max="4" step="0.0625" value="0.75"></span>
+<span class="dt-number"><input class="ah-input" id="dt-to-size" type="number" min="0.001" step="0.0625" value="0.75"><span aria-hidden="true">in</span></span>
+</div>
+</div>
+<div class="dt-field" id="dt-to-height-row">
+<label class="ah-label" for="dt-to-height">Height (in, rectangle only)</label>
+<div class="dt-pair">
+<span class="dt-range"><span class="dt-track" aria-hidden="true"><span class="dt-fill"></span></span><input id="dt-to-height-r" type="range" min="0.125" max="4" step="0.0625" value="0.75"></span>
+<span class="dt-number"><input class="ah-input" id="dt-to-height" type="number" min="0.001" step="0.0625" value="0.75"><span aria-hidden="true">in</span></span>
+</div>
+</div>
+<div class="dt-field">
+<label class="ah-label" for="dt-allowance">Extra material allowance (%)</label>
+<div class="dt-pair">
+<span class="dt-range"><span class="dt-track" aria-hidden="true"><span class="dt-fill"></span></span><input id="dt-allowance-r" type="range" min="0" max="25" step="1" value="0"></span>
+<span class="dt-number"><input class="ah-input" id="dt-allowance" type="number" min="0" max="100" step="1" value="0"><span aria-hidden="true">%</span></span>
+</div>
+</div>
+
+      </div>
+    </fieldset>
+  </div>
 <p class="dt-note">Based on conservation of volume: starting area × starting length = finished area × finished length. Octagon measurements are across flats. The model assumes a uniform finished section and does not predict scale loss, forging inefficiency, or localized deformation. Allowance is applied to the theoretical starting length required for the calculated finished piece.</p>
+
 </section>
 </div>
-
-<script>
-(function(){
-'use strict';
-var root=document.getElementById('drawing-tool');
-if(!root)return;
-
-function el(id){return root.querySelector('#dt-'+id)}
-function n(id){return parseFloat(el(id).value)}
-function fmt(x,d){return isFinite(x)?x.toFixed(d===undefined?3:d):'--'}
-
-var keys=['from-size','from-height','from-length','to-size','to-height','allowance'];
-
-keys.forEach(function(key){
- var field=el(key),slider=el(key+'-r');
- function fromSlider(){field.value=slider.value;update();}
- function fromNumber(){
-  var x=parseFloat(field.value);
-  if(isFinite(x))slider.value=Math.max(+slider.min,Math.min(+slider.max,x));
-  update();
- }
- slider.addEventListener('input',fromSlider);
- slider.addEventListener('change',fromSlider);
- field.addEventListener('input',fromNumber);
- field.addEventListener('change',fromNumber);
-});
-
-function area(shape,s,h){
- if(shape==='square')return s*s;
- if(shape==='rectangle')return s*h;
- if(shape==='round')return Math.PI*s*s/4;
- return 2*(Math.SQRT2-1)*s*s;
-}
-
-function dims(shape,s,h){
- if(shape==='rectangle')return [s,h];
- return [s,s];
-}
-
-function fieldVisibility(side){
- var shape=el(side+'-shape').value;
- el(side+'-height-row').style.display='block';
- el(side+'-height-row').style.opacity=shape==='rectangle'?'1':'0.55';
- el(side+'-height').disabled=shape!=='rectangle';
- el(side+'-height-r').disabled=shape!=='rectangle';
- el(side+'-size-label').textContent=
-  shape==='round'?'Diameter (in)':
-  shape==='octagon'?'Across flats (in)':
-  shape==='rectangle'?'Width (in)':'Side width (in)';
-}
-
-function octPoints(cx,cy,flat,scale){
- var ap=flat*scale/2,rad=ap/Math.cos(Math.PI/8);
- var points=[];
- for(var i=0;i<8;i++){
-  var a=Math.PI/8+i*Math.PI/4;
-  points.push((cx+rad*Math.cos(a)).toFixed(2)+','+
-              (cy+rad*Math.sin(a)).toFixed(2));
- }
- return points.join(' ');
-}
-
-function draw(side,shape,s,h,scale,cx){
- var rect=el(side+'-rect');
- var circle=el(side+'-circle');
- var oct=el(side+'-oct');
-
- rect.style.display=shape==='square'||shape==='rectangle'?'':'none';
- circle.style.display=shape==='round'?'':'none';
- oct.style.display=shape==='octagon'?'':'none';
-
- var wh=dims(shape,s,h);
- rect.setAttribute('x',cx-wh[0]*scale/2);
- rect.setAttribute('y',93-wh[1]*scale/2);
- rect.setAttribute('width',wh[0]*scale);
- rect.setAttribute('height',wh[1]*scale);
- circle.setAttribute('cx',cx);
- circle.setAttribute('cy',93);
- circle.setAttribute('r',s*scale/2);
- oct.setAttribute('points',octPoints(cx,93,s,scale));
-}
-
-function update(){
- fieldVisibility('from');
- fieldVisibility('to');
-
- var fs=el('from-shape').value;
- var ts=el('to-shape').value;
- var sw=n('from-size');
- var sh=n('from-height');
- var tw=n('to-size');
- var th=n('to-height');
- var L=n('from-length');
- var allow=n('allowance');
-
- var valid=sw>0&&tw>0&&L>0&&allow>=0&&isFinite(allow)&&
-  (fs!=='rectangle'||sh>0)&&(ts!=='rectangle'||th>0);
-
- el('error').textContent=valid?'':'Enter positive dimensions and a nonnegative allowance.';
-
- if(!valid){
-  ['finished-length','length-change','from-area','to-area','volume','with-allowance']
-   .forEach(function(id){el(id).textContent='--'});
-  return;
- }
-
- var A1=area(fs,sw,sh);
- var A2=area(ts,tw,th);
- var vol=A1*L;
- var finish=vol/A2;
- var change=(finish/L-1)*100;
- var needed=finish*A2/A1*(1+allow/100);
-
- el('finished-length').textContent=fmt(finish)+' in';
- el('length-change').textContent=(change>=0?'+':'')+fmt(change,1)+'%';
- el('from-area').textContent=fmt(A1)+' in²';
- el('to-area').textContent=fmt(A2)+' in²';
- el('volume').textContent=fmt(vol)+' in³';
- el('with-allowance').textContent=fmt(needed)+' in';
-
- var maxDim=Math.max(sw,fs==='rectangle'?sh:sw,tw,ts==='rectangle'?th:tw);
- var scale=Math.min(120/maxDim,120);
- draw('from',fs,sw,sh,scale,130);
- draw('to',ts,tw,th,scale,390);
-
- var maxL=Math.max(L,finish);
- var barScale=470/maxL;
- el('start-bar').setAttribute('width',Math.max(1,L*barScale));
- el('end-bar').setAttribute('width',Math.max(1,finish*barScale));
- el('start-bar-label').textContent=fmt(L)+' in';
- el('end-bar-label').textContent=fmt(finish)+' in';
-}
-
-['from-shape','to-shape'].forEach(function(k){
- el(k).addEventListener('change',update);
-});
-
-el('reset').addEventListener('click',function(){
- el('from-shape').value='square';
- el('to-shape').value='square';
- var values={
-  'from-size':1,
-  'from-height':1,
-  'from-length':4,
-  'to-size':0.75,
-  'to-height':0.75,
-  'allowance':0
- };
- keys.forEach(function(k){
-  el(k).value=values[k];
-  el(k+'-r').value=values[k];
- });
- update();
-});
-
-try{update()}catch(err){
- var e=document.getElementById('dt-error');
- if(e)e.textContent='Calculation error: '+err.message;
-}
-})();
-</script>
+    </div>
+<details class="ah-use-notice">
+<summary>About / Intellectual Property &amp; Use Terms</summary>
+<div class="ah-use-notice-body">
+<h2>Public Beta · Intellectual Property &amp; Use Terms</h2>
+<p>© 2026 Adam Hawk. All rights reserved.</p>
+<p>These tools are available as a public beta for evaluation, exploration, and feedback. Public access does not grant permission to copy, distribute, sublicense, publish, reverse engineer, or create derivative versions of the software, its source code, interface, or original computational methods, except where applicable law permits otherwise or written permission has been granted.</p>
+<p>Users retain rights to their own original designs and project content, subject to applicable third-party rights. Adam Hawk retains rights to the software and its original implementation.</p>
+<p>You may share links to the public tools. Please report issues and suggestions directly to the developer. Availability of the tools and any download or export features does not grant a license to redistribute the application or its source code.</p>
+<p><strong>Evaluation notice.</strong> Experimental design aids only. Verify all applicable dimensions, materials, calculations, fabrication methods, performance requirements, and safety considerations before construction or use. No professional certification or warranty is provided.</p>
+<p>These are use notices, not a signed agreement. A separate acceptance step may be needed to establish enforceable contractual obligations.</p>
+<p>Licensing and project information <a href="https://adamhawk-tools.com">adamhawk-tools.com</a></p>
 </div>
-</main>
-
-<footer><div class="footer-inner"><span>© <span id="year">2026</span> Adam Hawk · Design &amp; Fabrication Tools</span><a href="/">← Back to All Tools</a></div></footer><script>document.getElementById('year').textContent=new Date().getFullYear()</script></body></html>
+</details>
+  </main>
+  <footer class="stock-footer">
+    <div class="stock-container foot-inner">
+      <span>© 2026 Adam Hawk. All rights reserved.</span>
+      <div class="foot-links">
+        <a href="https://www.adamhawk.com" target="_blank" rel="noopener">Artist Website</a>
+        <a href="https://www.instagram.com/adamhawk_/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="stock-reset-dialog" aria-labelledby="stock-reset-title" aria-describedby="stock-reset-description">
+    <form method="dialog">
+      <h2 id="stock-reset-title">Reset calculator?</h2>
+      <p id="stock-reset-description">This restores the starting and finished stock settings to their defaults.</p>
+      <div class="dt-actions">
+        <button class="aht-btn aht-btn--prominent" value="cancel" autofocus>Cancel</button>
+        <button class="aht-btn aht-btn--prominent aht-btn--danger" value="reset">Reset calculator</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

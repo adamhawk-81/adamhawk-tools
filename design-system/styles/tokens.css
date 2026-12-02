@@ -15,3 +15,6 @@
 
 /* Homepage preview accent. */
 :root {--color-sour-apple:#C4EC1C}
+
+/* Shared white drawing and workspace surfaces. */
+:root {--color-white:#FFFFFF}
