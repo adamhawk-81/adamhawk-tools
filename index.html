@@ -139,8 +139,8 @@
     #roadmap .planned-content h3 { color: #f4f4f6; }
     #roadmap .planned-content p { color: #c0c8bd; }
     .progress-grid { gap: 16px; }
-    .progress-card { flex: 0 0 calc((100% - 64px) / 4.25); min-height: 335px; padding: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 13px 13px 3px 3px; background: #fff; scroll-snap-align: start; scroll-snap-stop: always; }
-    .progress-art { height: 155px; flex: 0 0 155px; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid #c4d2c6; background-color: #fff; background-image: linear-gradient(rgba(104,121,64,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(104,121,64,.1) 1px, transparent 1px); background-size: 20px 20px; }
+    .progress-card { flex: 0 0 calc((100% - 64px) / 4.25); padding: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 13px 13px 3px 3px; background: #fff; scroll-snap-align: start; scroll-snap-stop: always; }
+    .progress-art { aspect-ratio: 2.5; flex: none; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid #c4d2c6; background-color: #fff; background-image: linear-gradient(rgba(104,121,64,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(104,121,64,.1) 1px, transparent 1px); background-size: 20px 20px; }
     .progress-art svg { width: 100%; height: 100%; }
     .progress-body { flex: 1; padding: 17px 18px 18px; display: flex; flex-direction: column; align-items: flex-start; }
     .progress-card .status { align-self: flex-start; }
@@ -204,8 +204,7 @@
       .carousel-rule { height: 5px; margin-bottom: 20px; }
       .carousel-track { gap: 12px; }
       .carousel-track { gap: 12px; padding-bottom: 4px; }
-      .progress-card { flex-basis: min(86vw, 430px); min-height: 320px; }
-      .progress-art { height: 155px; flex-basis: 155px; }
+      .progress-card { flex-basis: min(86vw, 430px); }
       .roadmap article { flex-basis: min(82vw, 370px); }
       .roadmap-art { height: 88px; padding-inline: 20px; }
       .roadmap-copy { padding: 16px 19px 19px; }
