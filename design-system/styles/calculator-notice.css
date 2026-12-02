@@ -1,0 +1,29 @@
+/* Typography and spacing for the expandable calculator notice. */
+.use-notice {
+  margin: 2rem 0;
+  padding-top: 1.125rem;
+  color: #242426;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.use-notice > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: .625rem 0;
+  cursor: pointer;
+  display: list-item;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.use-notice > .use-notice-body {
+  max-width: 75ch;
+  padding-bottom: .75rem;
+  font-size: .875rem;
+  line-height: 1.65;
+}
+.use-notice > .use-notice-body > h2 {
+  font: 700 1.25rem/1.65 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.use-notice > .use-notice-body > p { max-width: none; }

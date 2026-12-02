@@ -64,7 +64,7 @@
 .stock-page .topnav a { text-decoration: none; }
 .stock-page .topnav a:hover { text-decoration: underline; }
 .stock-page :focus-visible { outline-color: var(--stock-divider); }
-.stock-page main { padding-block: var(--space-8) var(--space-12); }
+.stock-page main { padding-block: 31px 70px; }
 .stock-page h1, .stock-page h2 {
   font-family: inherit;
   text-transform: none;
@@ -109,6 +109,7 @@
   background: var(--stock-controls);
   padding: var(--space-6);
 }
+.stock-page .dt-controls h2 { font-size: 1.0625rem; font-weight: 800; }
 .stock-page .dt-controls-head {
   display: flex;
   justify-content: space-between;
@@ -269,10 +270,7 @@
   background-size: 25px 25px;
 }
 .stock-page .dt-invalid .dt-view { visibility: hidden; }
-.stock-page .dt-note { margin-bottom: 0; font-size: var(--label-size); }
-.stock-page .ah-use-notice { margin-top: var(--space-8); border: 0; }
-.stock-page .ah-use-notice summary { padding-inline: 0; font-family: inherit; }
-.stock-page .ah-use-notice-body { padding-inline: 0; border-color: var(--stock-frame); }
+.stock-page .dt-note { margin: .875rem 0 0; font-size: var(--meta-size); }
 .stock-page .dt-error:not(:empty) { padding: var(--space-2) var(--space-4); background: #FFF3EA; font-weight: 700; }
 .stock-page .ah-input[aria-invalid="true"] { outline: 2px solid var(--aht-danger); outline-offset: 2px; }
 .stock-page .stock-footer {
