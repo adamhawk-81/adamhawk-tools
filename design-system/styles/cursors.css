@@ -1,0 +1,23 @@
+/* Exploratory cursor treatment. Workspace scope only. */
+@media (any-pointer: fine) {
+  [data-cursor-workspace],
+  [data-cursor-workspace] svg {
+    cursor: url("../assets/cursors/arrow.svg") 0 0, default;
+  }
+  [data-cursor-workspace].cursor-orbit-held,
+  [data-cursor-workspace].cursor-orbit-held svg,
+  [data-cursor-workspace].cursor-orbit-held svg:active {
+    cursor: url("../assets/cursors/arrow-held.svg") 0 0, grabbing;
+  }
+  [data-cursor-workspace] button:not(:disabled):not([aria-disabled="true"]):hover,
+  [data-cursor-workspace] .aht-target:has(button:not(:disabled):not([aria-disabled="true"])):hover {
+    cursor: url("../assets/cursors/pointing-hand.svg") 3 2, pointer;
+  }
+  [data-cursor-workspace] input:not([type]),
+  [data-cursor-workspace] input[type="text"],
+  [data-cursor-workspace] input[type="number"],
+  [data-cursor-workspace] textarea,
+  [data-cursor-workspace] [contenteditable="true"] {
+    cursor: text;
+  }
+}
