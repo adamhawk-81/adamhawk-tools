@@ -27,7 +27,7 @@
     body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; }
     a { color: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
-    .progress { position: fixed; z-index: 20; inset: 0 auto auto 0; height: 4px; width: 0; background: var(--acid); transform-origin: left; }
+    #page-progress { position: fixed; z-index: 20; inset: 0 auto auto 0; height: 4px; width: 0; background: var(--acid); transform-origin: left; }
     .site-header { position: sticky; z-index: 15; top: 0; background: #fff; border-bottom: 3px solid #354239; }
     .header-inner { max-width: calc(var(--measure) + 56px); position: relative; margin: auto; padding: 21px 28px 17px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
     .brand { display: block; padding-left: 17px; color: #242426; text-decoration: none; font: 700 19px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .025em; }
@@ -122,12 +122,11 @@
     .carousel-controls button:hover { background: #edf1e8; border-color: var(--olive); transform: translateY(-1px); }
     .carousel-controls button:focus-visible { outline: 3px solid var(--salmon); outline-offset: 2px; }
     .carousel-rule { height: 6px; margin-bottom: 28px; border-radius: 99px; background: var(--olive); }
-    .carousel-track { display: flex; flex-flow: row nowrap; align-items: stretch; gap: 16px; overflow-x: auto; overflow-y: hidden; padding: 2px 2px 14px; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; overscroll-behavior-inline: contain; scrollbar-color: #9fb5a5 transparent; scrollbar-width: none; }
+    .carousel-track { display: flex; flex-flow: row nowrap; align-items: stretch; gap: 16px; overflow-x: auto; overflow-y: hidden; padding: 2px 0 14px; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-color: #9fb5a5 transparent; scrollbar-width: none; }
     .carousel-track::-webkit-scrollbar { display: none; }
     .carousel-track { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
     .carousel-track.is-dragging { cursor: grabbing; scroll-snap-type: none !important; scroll-behavior: auto !important; }
     .carousel-track img, .carousel-track svg { -webkit-user-drag: none; }
-    .carousel-wrap { width: min(2000px, calc(100% - 48px)); }
     #developing.section { padding: 68px 0 48px; }
     #roadmap.section { padding: 48px 0 16px; color: var(--white); border-bottom-color: #48514b; }
     #roadmap .carousel-title h2 { color: var(--white); }
@@ -140,7 +139,7 @@
     #roadmap .planned-content h3 { color: #f4f4f6; }
     #roadmap .planned-content p { color: #c0c8bd; }
     .progress-grid { gap: 16px; }
-    .progress-card { flex: 0 0 min(390px, calc((var(--measure) - 28px) / 3)); min-height: 335px; padding: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 13px 13px 3px 3px; background: #fff; scroll-snap-align: start; scroll-snap-stop: always; }
+    .progress-card { flex: 0 0 calc((100% - 64px) / 4.25); min-height: 335px; padding: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 13px 13px 3px 3px; background: #fff; scroll-snap-align: start; scroll-snap-stop: always; }
     .progress-art { height: 155px; flex: 0 0 155px; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid #c4d2c6; background-color: #fff; background-image: linear-gradient(rgba(104,121,64,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(104,121,64,.1) 1px, transparent 1px); background-size: 20px 20px; }
     .progress-art svg { width: 100%; height: 100%; }
     .progress-body { flex: 1; padding: 17px 18px 18px; display: flex; flex-direction: column; align-items: flex-start; }
@@ -174,6 +173,7 @@
     .reveal.delay-2 { transition-delay: .16s; }
     .reveal.delay-3 { transition-delay: .24s; }
     @media (max-width: 900px) {
+      .progress-card, .roadmap article { flex-basis: calc((100% - 32px) / 2.5); }
       .hero-grid, .process-grid { grid-template-columns: 1fr; }
       .hero { min-height: auto; padding: 72px 0 60px; }
       .hero-art { min-height: 350px; }
@@ -194,7 +194,6 @@
       .hero-art { min-height: 270px; padding: 14px; }
       .hero-art svg { min-height: 240px; }
       .section-head { display: block; }
-      .carousel-wrap { width: calc(100% - 36px); }
       .carousel-head { align-items: flex-start; gap: 14px; }
       .carousel-title { gap: 11px; }
       .carousel-marker { height: 58px; width: 6px; flex-basis: 6px; }
@@ -234,7 +233,7 @@
   <link rel="stylesheet" href="design-system/styles/navigation.css">
 </head>
 <body>
-  <div class="progress" id="page-progress" aria-hidden="true"></div>
+  <div id="page-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top">ADAM HAWK<small>Design &amp; Fabrication Tools</small></a>
@@ -358,7 +357,7 @@
 
 <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><filter id="homepage-bitmap-ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .411765 0 0 0 0 .486275 0 0 0 0 .196078 .3621 1.2155 .1224 0 -.2667"/></filter></defs></svg>
     <section class="section" id="developing" aria-label="Projects in development">
-      <div class="wrap carousel-wrap">
+      <div class="wrap">
         <div class="carousel-head reveal">
           <div class="carousel-title"><span class="carousel-marker" aria-hidden="true"></span><div><h2>Projects Taking Shape</h2><p>In development · These projects are not currently published.</p></div></div>
           <div class="carousel-controls" aria-label="Projects taking shape carousel controls"><button type="button" data-carousel-target="progress-track" data-carousel-direction="-1" aria-label="Scroll projects left">←</button><button type="button" data-carousel-target="progress-track" data-carousel-direction="1" aria-label="Scroll projects right">→</button></div>
@@ -407,7 +406,7 @@
     </section>
 
     <section class="section" id="roadmap" style="background:#2c302e">
-      <div class="wrap carousel-wrap">
+      <div class="wrap">
         <div class="carousel-head reveal">
           <div class="carousel-title"><span class="carousel-marker" aria-hidden="true"></span><div><h2>What's Next</h2><p>On the horizon · Ideas being explored for the toolbox</p></div></div>
           <div class="carousel-controls" aria-label="On the horizon carousel controls"><button type="button" data-carousel-target="roadmap-track" data-carousel-direction="-1" aria-label="Scroll horizon left">←</button><button type="button" data-carousel-target="roadmap-track" data-carousel-direction="1" aria-label="Scroll horizon right">→</button></div>
