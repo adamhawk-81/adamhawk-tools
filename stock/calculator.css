@@ -272,6 +272,16 @@
     linear-gradient(90deg, transparent 24px, rgba(168, 229, 185, .22) 25px);
   background-size: 25px 25px;
 }
+.stock-page .dt-drawing-label {
+  fill: var(--stock-divider);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+@media (max-width: 640px) {
+  .stock-page .dt-drawing-label { font-size: 18px; }
+}
 .stock-page .dt-invalid .dt-view { visibility: hidden; }
 .stock-page .dt-note { margin: .875rem 0 0; font-size: var(--meta-size); }
 .stock-page .dt-error:not(:empty) { padding: var(--space-2) var(--space-4); background: #FFF3EA; font-weight: 700; }
