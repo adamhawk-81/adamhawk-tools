@@ -123,16 +123,20 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
 }
-.stock-page .dt-stock-groups fieldset {
+.stock-page .dt-stock-group {
   min-width: 0;
   margin: 0;
   padding: var(--space-3);
   border: 1px solid var(--stock-line);
 }
-.stock-page .dt-stock-groups legend {
-  padding-inline: var(--space-1);
+.stock-page .dt-stock-group h3 {
+  margin: 0 0 var(--space-3);
+  font-family: inherit;
   font-size: var(--label-size);
   font-weight: 800;
+  line-height: var(--line-label);
+  letter-spacing: normal;
+  text-transform: none;
 }
 .stock-page .ah-label {
   font-family: inherit;
