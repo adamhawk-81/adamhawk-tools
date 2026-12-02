@@ -25,8 +25,7 @@
   border-bottom: var(--border) solid var(--stock-divider);
 }
 
-.stock-page .header-inner,
-.stock-page .foot-inner {
+.stock-page .header-inner {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -56,7 +55,7 @@
 }
 
 .stock-page .brand span { display: block; margin-top: var(--space-1); color: #627267; }
-.stock-page .topnav, .stock-page .foot-links, .stock-page .dt-actions {
+.stock-page .topnav, .stock-page .dt-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
@@ -276,7 +275,22 @@
 .stock-page .ah-use-notice-body { padding-inline: 0; border-color: var(--stock-frame); }
 .stock-page .dt-error:not(:empty) { padding: var(--space-2) var(--space-4); background: #FFF3EA; font-weight: 700; }
 .stock-page .ah-input[aria-invalid="true"] { outline: 2px solid var(--aht-danger); outline-offset: 2px; }
-.stock-page .stock-footer { border-top: var(--border) solid var(--stock-olive); background: var(--color-white); font-size: var(--label-size); }
+.stock-page .stock-footer {
+  border-top: var(--border) solid var(--stock-olive);
+  background: var(--color-white);
+  padding: 22px 25px;
+  font-size: var(--meta-size);
+}
+.stock-page .foot-inner {
+  max-width: 1164px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+}
+.stock-page .foot-links a { display: inline-block; text-decoration: none; }
+.stock-page .foot-links a:hover { text-decoration: underline; }
 .stock-page dialog {
   box-sizing: border-box;
   width: min(100% - 2 * var(--stock-gutter), 27.5rem);

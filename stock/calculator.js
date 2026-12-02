@@ -177,3 +177,5 @@ try{update()}catch(err){
 }
 })();
 
+
+document.getElementById("stock-footer-year").textContent = new Date().getFullYear();
