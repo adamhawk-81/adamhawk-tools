@@ -77,9 +77,9 @@
     .start-link small { display: block; margin-top: 5px; opacity: .76; font-size: 12px; }
     .start-link span:last-child { font-size: 25px; }
     .tool-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
-    .design-feature { grid-template-columns: minmax(0, 760px); }
+    .tool-grid.design-feature { grid-template-columns: minmax(0, 760px); }
     .design-feature .tool-card { min-height: 265px; display: grid; grid-template-columns: .78fr 1.22fr; }
-    .design-feature .tool-art { height: 100%; min-height: 265px; border-right: 1px solid var(--line); border-bottom: 0; }
+    .design-feature .tool-art { aspect-ratio: auto; height: 100%; min-height: 265px; border-right: 1px solid var(--line); border-bottom: 0; }
     .design-feature .tool-body { padding: 26px; }
     .design-caption { display: flex; justify-content: space-between; gap: 15px; max-width: 760px; padding: 13px 2px 0; color: var(--ink-soft); font-size: 11px; font-weight: 750; letter-spacing: .035em; }
     .tool-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--olive-deep); border-radius: 13px 13px 3px 3px; background: var(--white); box-shadow: 0 2px 0 rgba(0,0,0,.08); transition: transform .24s, box-shadow .24s; }
@@ -173,9 +173,9 @@
     .reveal.delay-2 { transition-delay: .16s; }
     .reveal.delay-3 { transition-delay: .24s; }
     @media (max-width: 1100px) {
-      .tool-grid .tool-art { aspect-ratio: 3.4; }
-      .tool-grid .tool-body { padding-block: 12px; }
-      .tool-grid .card-action { padding-top: 10px; }
+      .tool-grid:not(.design-feature) .tool-art { aspect-ratio: 3.4; }
+      .tool-grid:not(.design-feature) .tool-body { padding-block: 12px; }
+      .tool-grid:not(.design-feature) .card-action { padding-top: 10px; }
     }
     @media (max-width: 900px) {
       .progress-card { flex-basis: max(270px, calc((100% - 32px) / 2.5)); }
@@ -185,7 +185,6 @@
       .hero-art { min-height: 350px; }
       .process-grid { gap: 27px; }
       .tool-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .design-feature { grid-template-columns: minmax(0, 1fr); }
       .section { padding: 78px 0; }
     }
     @media (max-width: 700px) {
@@ -230,7 +229,7 @@
       .start-grid, .tool-grid { grid-template-columns: 1fr; }
       .start-link { min-height: 82px; }
       .design-feature .tool-card { display: flex; }
-      .design-feature .tool-art { height: auto; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .design-feature .tool-art { aspect-ratio: 2.5; height: auto; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
       .design-feature .tool-body { padding: 17px 18px 18px; }
       .design-caption { flex-direction: column; gap: 3px; }
       .process-steps { grid-template-columns: repeat(2,1fr); }
