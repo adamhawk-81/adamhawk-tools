@@ -13,3 +13,24 @@ body header .brand small {
   line-height: 1.3;
   text-transform: uppercase;
 }
+
+/* Shared header-link feedback, December 2, 2026. */
+body header .topnav a,
+body header nav a,
+body header .ah-nav a,
+body header .header-links a,
+body header > a:not(.brand):not(.ah-brand) {
+  color: #3D5055;
+}
+body header .topnav a:hover,
+body header nav a:hover,
+body header .ah-nav a:hover,
+body header .header-links a:hover,
+body header > a:not(.brand):not(.ah-brand):hover,
+body header .topnav a:focus-visible,
+body header nav a:focus-visible,
+body header .ah-nav a:focus-visible,
+body header .header-links a:focus-visible,
+body header > a:not(.brand):not(.ah-brand):focus-visible {
+  color: #697C32;
+}
