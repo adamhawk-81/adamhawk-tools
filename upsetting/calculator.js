@@ -53,13 +53,28 @@ function upsetWidth(w,ratio,mode,t){
  return w*Math.sqrt(1+(ratio-1)*barrelWeight(t)/barrelAverage);
 }
 function peakWidth(w,ratio,mode){return upsetWidth(w,ratio,mode,0.5)}
+const drawingWidth=900,drawingHeight=660;
+
+function prepareDrawing(canvas){
+ const bounds=canvas.getBoundingClientRect();
+ const density=Math.min(window.devicePixelRatio,2);
+ const width=Math.max(1,Math.round(bounds.width*density));
+ const height=Math.max(1,Math.round(bounds.height*density));
+ if(canvas.width!==width)canvas.width=width;
+ if(canvas.height!==height)canvas.height=height;
+ const ctx=canvas.getContext('2d');
+ if(!ctx)return null;
+ ctx.setTransform(width/drawingWidth,0,0,height/drawingHeight,0,0);
+ ctx.clearRect(0,0,drawingWidth,drawingHeight);
+ return ctx;
+}
+
 function draw(w,L0,Lf,ratio,mode){
- const canvas=$('canvas'),ctx=canvas.getContext('2d');if(!ctx)return;
+ const canvas=$('canvas'),ctx=prepareDrawing(canvas);if(!ctx)return;
  const palette=getComputedStyle(canvas);
  const fill=palette.getPropertyValue('--up-profile-fill').trim();
  const outline=palette.getPropertyValue('--up-profile-outline').trim();
- const cw=canvas.width,ch=canvas.height;
- ctx.clearRect(0,0,cw,ch);
+ const cw=drawingWidth;
  const peak=peakWidth(w,ratio,mode);
  const scale=Math.min(700/L0,155/w,300/peak);
  const cx=cw/2, beforeY=140, afterY=450;
@@ -126,7 +141,7 @@ function draw(w,L0,Lf,ratio,mode){
  }
 
  const dimension=(mode==='uniform'?'Width ':'Peak ')+peak.toFixed(3)+' in';
- const labelY=ch-16;
+ const labelY=drawingHeight-16;
  const labelWidth=ctx.measureText(dimension).width;
  const labelX=Math.min(xDim-labelWidth/2,cw-20-labelWidth);
  ctx.strokeStyle='#8B968D';
@@ -145,7 +160,7 @@ function draw(w,L0,Lf,ratio,mode){
  function calculate(){
  updateSliders();
  const w=+$('width').value,L0=+$('start').value,Lf=+$('final').value,shape=$('shape').value,mode=$('mode').value;
- if(![w,L0,Lf].every(Number.isFinite)||w<=0||L0<=0||Lf<=0||Lf>L0){drawing=null;$('warning').textContent='Enter positive dimensions. Final upset length must be no greater than original length.';['peak','uniform','reduction','percent','area','volume'].forEach(id=>$(id).textContent='—');const canvas=$('canvas'),ctx=canvas.getContext('2d');if(ctx)ctx.clearRect(0,0,canvas.width,canvas.height);return}
+ if(![w,L0,Lf].every(Number.isFinite)||w<=0||L0<=0||Lf<=0||Lf>L0){drawing=null;$('warning').textContent='Enter positive dimensions. Final upset length must be no greater than original length.';['peak','uniform','reduction','percent','area','volume'].forEach(id=>$(id).textContent='—');prepareDrawing($('canvas'));return}
  $('warning').textContent='';const ratio=L0/Lf,uniform=w*Math.sqrt(ratio),peak=peakWidth(w,ratio,mode),area=shape==='round'?Math.PI*w*w/4:w*w;
  $('peak-label').textContent=mode==='uniform'?'Final width (uniform)':'Peak width (idealized bulge)';$('peak').textContent=inch(peak);$('uniform').textContent=inch(uniform);$('reduction').textContent=inch(L0-Lf);$('percent').textContent=((1-Lf/L0)*100).toFixed(1)+'%';$('area').textContent=((ratio-1)*100).toFixed(1)+'%';$('volume').textContent=(area*L0).toFixed(3)+' in³';
  if(ratio>2.5)$('warning').textContent='Large shortening selected. Real stock may buckle, fold, or deform irregularly.';
@@ -153,8 +168,11 @@ function draw(w,L0,Lf,ratio,mode){
  draw(...drawing);
  }
  calculate();
- new ResizeObserver(()=>{
+ const redraw=()=>{
   if(drawing)draw(...drawing);
- }).observe($('canvas'));
+  else prepareDrawing($('canvas'));
+ };
+ new ResizeObserver(redraw).observe($('canvas'));
+ window.addEventListener('resize',redraw);
  document.getElementById('upset-footer-year').textContent=new Date().getFullYear();
 })();

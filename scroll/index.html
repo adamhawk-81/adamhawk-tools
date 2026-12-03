@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../design-system/styles/components.css">
     <link rel="stylesheet" href="../design-system/styles/calculator-notice.css">
     <link rel="stylesheet" href="../design-system/styles/buttons.css">
-    <link rel="stylesheet" href="calculator.css">
+    <link rel="stylesheet" href="calculator.css?v=vector-drawing">
     <link rel="stylesheet" href="../design-system/styles/navigation.css">
   </head>
   <body class="ah-shell scroll-page">
@@ -39,7 +39,10 @@
           <figure class="viewport">
             <figcaption><strong>Top view</strong><span id="sc-preview-label"></span></figcaption>
             <div class="drawing">
-              <canvas id="sc-preview-canvas" width="900" height="675" role="img" aria-label="Top view of tapered spiral scroll">Top view of the tapered square-section bar.</canvas>
+              <svg class="scroll-geometry" viewBox="0 0 900 675" role="img" aria-label="Top view of tapered spiral scroll">
+                <path class="scroll-profile"></path>
+                <circle class="scroll-inner-end" r="5"></circle>
+              </svg>
               <svg id="sc-dimensions" class="draft-dims" viewBox="0 0 900 675" role="img" aria-label="Scroll dimensions"></svg>
             </div>
           </figure>
@@ -109,7 +112,10 @@
           <div class="controls-layout">
             <figure class="viewport settings-preview" aria-hidden="true">
               <figcaption>Live scroll preview</figcaption>
-              <canvas id="sc-settings-canvas" width="900" height="675"></canvas>
+              <svg class="scroll-geometry" viewBox="0 0 900 675" aria-hidden="true">
+                <path class="scroll-profile"></path>
+                <circle class="scroll-inner-end" r="5"></circle>
+              </svg>
             </figure>
             <div class="control-fields">
               <section class="control-group" aria-labelledby="sc-stock-title">
@@ -424,18 +430,11 @@ function drawDimensions(leftEdge,rightEdge,scale,startWidth,endWidth,orientation
   ", start width "+fmt(startWidth)+", tip width "+fmt(endWidth));
 }
 
+const scrollDrawings=root.querySelectorAll(".scroll-geometry");
+
 function drawScroll(points,totalLength,W,T,orientation,turns){
 
- const canvas=$("preview-canvas");
- if(!canvas)return;
-
- const ctx=canvas.getContext("2d");
- if(!ctx)return;
-
- const cw=canvas.width;
- const ch=canvas.height;
-
- ctx.clearRect(0,0,cw,ch);
+ const {width:cw,height:ch}=scrollDrawings[0].viewBox.baseVal;
 
  if(points.length<2||totalLength<=0)return;
 
@@ -485,32 +484,15 @@ function drawScroll(points,totalLength,W,T,orientation,turns){
   rightEdge.push([sx(point.x-offsetX),sy(point.y-offsetY)]);
  }
 
- // Connect the edges across each end to keep the cut perpendicular to the scroll.
- ctx.beginPath();
- ctx.moveTo(...leftEdge[0]);
- for(const vertex of leftEdge.slice(1))ctx.lineTo(...vertex);
- for(let i=rightEdge.length-1;i>=0;i--)ctx.lineTo(...rightEdge[i]);
- ctx.closePath();
- ctx.fillStyle="#8B968D";
- ctx.fill();
- ctx.strokeStyle=ctx.fillStyle;
- ctx.lineWidth=4;
- ctx.lineJoin="round";
- ctx.stroke();
-
- // Inner-end marker.
- ctx.fillStyle="#354239";
- ctx.beginPath();
- ctx.arc(
-  sx(points[0].x),
-  sy(points[0].y),
-  5,0,Math.PI*2
- );
- ctx.fill();
-
- const settingsContext=$("settings-canvas").getContext("2d");
- settingsContext.clearRect(0,0,cw,ch);
- settingsContext.drawImage(canvas,0,0);
+ // Close the profile across each end to keep the cuts perpendicular to the scroll.
+ const outline=[...leftEdge,...rightEdge.slice().reverse()];
+ const path="M "+outline.map(vertex=>vertex.join(" ")).join(" L ")+" Z";
+ for(const drawing of scrollDrawings){
+  drawing.querySelector(".scroll-profile").setAttribute("d",path);
+  const innerEnd=drawing.querySelector(".scroll-inner-end");
+  innerEnd.setAttribute("cx",sx(points[0].x));
+  innerEnd.setAttribute("cy",sy(points[0].y));
+ }
  drawDimensions(leftEdge,rightEdge,scale,W,T,orientation);
 
  $("preview-label").textContent=

@@ -300,6 +300,7 @@
   display: block;
   width: min(100%, 820px);
   height: auto;
+  aspect-ratio: 900 / 660;
   margin-inline: auto;
 }
 .upset-page .up-warning:empty { margin: 0; }
