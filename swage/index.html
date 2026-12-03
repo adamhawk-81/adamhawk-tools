@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../design-system/styles/tokens.css">
 <link rel="stylesheet" href="../design-system/styles/components.css">
 <link rel="stylesheet" href="../design-system/styles/buttons.css">
-<link rel="stylesheet" href="calculator.css">
+<link rel="stylesheet" href="calculator.css?v=sharp-geometry">
 <link rel="stylesheet" href="../design-system/styles/navigation.css"></head>
 <body><header><div class="header-inner"><a href="https://adamhawk-tools.com/" class="brand">ADAM HAWK<span>DESIGN &amp; FABRICATION TOOLS</span></a><nav class="topnav" aria-label="Main navigation"><a href="https://adamhawk-tools.com/">← All Tools</a><a href="https://www.adamhawk.com" target="_blank" rel="noopener">Artist Website ↗</a><a href="https://www.instagram.com/adamhawk_/" target="_blank" rel="noopener" aria-label="Instagram">Instagram ↗</a></nav></div></header>
 <main id="swage-stock-tool">
@@ -494,6 +494,9 @@
 
   // CANVAS VISUALIZATION
 
+  const drawingWidth = 420;
+  const drawingHeight = 320;
+  const drawingCanvases = [$("preview"), $("forged-preview")];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let displayedGeometry;
   let drawingFrame = 0;
@@ -548,14 +551,36 @@
     drawingFrame = requestAnimationFrame(frame);
   }
 
+  function resizeDrawings() {
+    const pixelRatio = Math.min(window.devicePixelRatio, 2);
+    let resized = false;
+    for (const canvas of drawingCanvases) {
+      const bounds = canvas.getBoundingClientRect();
+      const width = Math.max(1, Math.round(bounds.width * pixelRatio));
+      const height = Math.max(1, Math.round(bounds.height * pixelRatio));
+      if (canvas.width === width && canvas.height === height) continue;
+      canvas.width = width;
+      canvas.height = height;
+      resized = true;
+    }
+    if (resized && displayedGeometry) {
+      renderDrawing(displayedGeometry, $("profile").value, $("stock").value);
+    }
+  }
+
+  function drawingContext(canvas) {
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(canvas.width / drawingWidth, 0, 0, canvas.height / drawingHeight, 0, 0);
+    ctx.clearRect(0, 0, drawingWidth, drawingHeight);
+    return ctx;
+  }
+
   function renderDrawing(geometry, profile, stockShape) {
     const palette = getComputedStyle(document.body);
     const salmon = palette.getPropertyValue("--color-salmon").trim();
     const unfilledColor = palette.getPropertyValue("--cavity-unfilled").trim();
-    const starting = $("preview");
-    const forged = $("forged-preview");
-    let ctx = starting.getContext("2d");
-    ctx.clearRect(0, 0, starting.width, starting.height);
+    const [starting, forged] = drawingCanvases;
+    let ctx = drawingContext(starting);
 
     const {w, d, h, s, t, flash, fin, flashOpacity, fillRatio} = geometry;
     const b = Math.min(geometry.b, w);
@@ -618,8 +643,7 @@
 
     ctx.restore();
 
-    ctx = forged.getContext("2d");
-    ctx.clearRect(0, 0, forged.width, forged.height);
+    ctx = drawingContext(forged);
     ctx.save();
     ctx.translate(-430, -55);
 
@@ -1018,7 +1042,11 @@
 
   // INITIALIZE
 
+  resizeDrawings();
   update();
+  const drawingObserver = new ResizeObserver(resizeDrawings);
+  drawingCanvases.forEach(canvas => drawingObserver.observe(canvas));
+  window.addEventListener("resize", resizeDrawings);
 
 })();
 </script>
