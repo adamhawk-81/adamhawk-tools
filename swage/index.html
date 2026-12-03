@@ -433,7 +433,7 @@
   // DRAW PROFILE PATH
 
   function profilePath(
-    ctx, x, top, w, d, b, h, shape, scale
+    ctx, x, top, w, d, b, h, shape, scale, closeMouth = true
   ) {
 
     const left = x - w * scale / 2;
@@ -441,28 +441,24 @@
 
     ctx.beginPath();
 
+    ctx.moveTo(right, top);
+
     if (shape === "half") {
 
       const r = w * scale / 2;
 
-      ctx.moveTo(left, top);
-      ctx.lineTo(right, top);
       ctx.arc(x, top, r, 0, PI, false);
 
     }
 
     if (shape === "v") {
 
-      ctx.moveTo(left, top);
-      ctx.lineTo(right, top);
       ctx.lineTo(x, top + d * scale);
 
     }
 
     if (shape === "trap") {
 
-      ctx.moveTo(left, top);
-      ctx.lineTo(right, top);
 
       ctx.lineTo(
         x + b * scale / 2,
@@ -481,14 +477,13 @@
       const r = w * scale / 2;
       const cy = top + h * scale;
 
-      ctx.moveTo(left, top);
-      ctx.lineTo(right, top);
       ctx.lineTo(right, cy);
       ctx.arc(x, cy, r, 0, PI, false);
 
     }
 
-    ctx.closePath();
+    ctx.lineTo(left, top);
+    if (closeMouth) ctx.closePath();
 
   }
 
@@ -656,18 +651,6 @@
     const left = x - w * scale / 2;
     const right = x + w * scale / 2;
 
-    profilePath(
-      ctx,
-      x,
-      top,
-      w,
-      d,
-      b,
-      h,
-      profile,
-      scale
-    );
-
     // Rectangular bottom swage die, with its top surface at the cavity mouth.
     // Draw the die first; the cavity/forged stock is rendered on top of it.
     const dieLeft = 460;
@@ -678,20 +661,24 @@
     ctx.rect(dieLeft, top, dieRight - dieLeft, Math.max(1, dieBottom - top));
     ctx.fillStyle = "#E7ECE7";
     ctx.fill();
+    // Stroke the die shoulders and perimeter, leaving the cavity opening clear.
+    ctx.beginPath();
+    ctx.moveTo(left, top);
+    ctx.lineTo(dieLeft, top);
+    ctx.lineTo(dieLeft, dieBottom);
+    ctx.lineTo(dieRight, dieBottom);
+    ctx.lineTo(dieRight, top);
+    ctx.lineTo(right, top);
     ctx.strokeStyle = "#8B968D";
     ctx.lineWidth = 1.6;
     ctx.stroke();
 
-    // Rebuild the cavity path: the previous path describes the die outline.
-    // Without this reset, the unfilled color floods the surrounding die.
+    // Fill the cavity separately from the die.
     profilePath(ctx, x, top, w, d, b, h, profile, scale);
 
     // Start with unfilled cavity color
     ctx.fillStyle = unfilledColor;
     ctx.fill();
-
-    ctx.strokeStyle = "#566359";
-    ctx.stroke();
 
     // Illustrative filling from bottom upward
 
@@ -727,7 +714,7 @@
 
     ctx.restore();
 
-    // Redraw cavity outline
+    // Leave the mouth open where the flash band joins the forging.
 
     profilePath(
       ctx,
@@ -738,7 +725,8 @@
       b,
       h,
       profile,
-      scale
+      scale,
+      fin === 0
     );
 
     ctx.strokeStyle = "#566359";
