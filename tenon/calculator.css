@@ -88,7 +88,7 @@
   text-transform: uppercase;
 }
 .tenon-page .tn-workspace {
-  border: 1px solid var(--tenon-frame);
+  border:1px solid #374239;
   border-radius: 20px 20px 0 0;
   background: var(--color-white);
 }
@@ -266,7 +266,7 @@
 }
 .tenon-page .tn-viewport {
   margin: 0 var(--space-6) var(--space-6);
-  border: 1px solid var(--tenon-frame);
+  border:1px solid #B9C7B9;
 }
 .tenon-page .tn-views {
   display: grid;

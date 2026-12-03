@@ -84,7 +84,7 @@
   text-transform: uppercase;
 }
 .stock-page .dt-workspace {
-  border: 1px solid var(--stock-frame);
+  border:1px solid #374239;
   border-radius: 20px 20px 0 0;
   background: var(--color-white);
 }
@@ -245,7 +245,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0 var(--space-6) var(--space-6);
-  border: 1px solid var(--stock-frame);
+  border:1px solid #B9C7B9;
 }
 .stock-page .dt-view {
   min-width: 0;

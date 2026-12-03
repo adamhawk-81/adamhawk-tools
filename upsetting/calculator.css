@@ -87,7 +87,7 @@
   text-transform: uppercase;
 }
 .upset-page .up-workspace {
-  border: 1px solid var(--up-frame);
+  border:1px solid #374239;
   border-radius: 26px 26px 0 0;
   background: var(--color-white);
 }
@@ -289,7 +289,7 @@
 
 .upset-page .up-figure { margin: 0 var(--space-6) var(--space-6); }
 .upset-page .up-preview {
-  border: 1px solid var(--up-frame);
+  border:1px solid #B9C7B9;
   background-color: var(--color-white);
   background-image:
     linear-gradient(transparent 24px, rgba(168, 229, 185, .22) 25px),

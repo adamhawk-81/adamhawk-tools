@@ -64,7 +64,7 @@ footer { padding-block: 22px; background: var(--color-white); border-top: 3px so
 .studio-shell {
   --inset: 24px;
   background: var(--color-white);
-  border: 1px solid var(--frame);
+  border:1px solid #374239;
   border-radius: 20px 20px 0 0;
 }
 .visualization-heading { padding: var(--inset); }
@@ -81,7 +81,7 @@ footer { padding-block: 22px; background: var(--color-white); border-top: 3px so
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-inline: var(--inset);
-  border: 1px solid var(--frame);
+  border:1px solid #B9C7B9;
 }
 .drawing-view { position: relative; margin: 0; }
 .drawing-view + .drawing-view::before {
