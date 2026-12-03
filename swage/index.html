@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../design-system/styles/tokens.css">
 <link rel="stylesheet" href="../design-system/styles/components.css">
 <link rel="stylesheet" href="../design-system/styles/buttons.css">
-<link rel="stylesheet" href="calculator.css?v=sharp-geometry">
+<link rel="stylesheet" href="calculator.css?v=stock-recommendation">
 <link rel="stylesheet" href="../design-system/styles/navigation.css"></head>
 <body><header><div class="header-inner"><a href="https://adamhawk-tools.com/" class="brand">ADAM HAWK<span>DESIGN &amp; FABRICATION TOOLS</span></a><nav class="topnav" aria-label="Main navigation"><a href="https://adamhawk-tools.com/">← All Tools</a><a href="https://www.adamhawk.com" target="_blank" rel="noopener">Artist Website ↗</a><a href="https://www.instagram.com/adamhawk_/" target="_blank" rel="noopener" aria-label="Instagram">Instagram ↗</a></nav></div></header>
 <main id="swage-stock-tool">
@@ -197,6 +197,10 @@
             </div>
           </div>
         </div>
+        <div class="aht-toolbar stock-recommendation">
+          <span class="aht-target"><button id="recommend-stock" type="button" class="aht-btn" aria-describedby="stock-recommendation-note">Use recommended stock size</button></span>
+        </div>
+        <p id="stock-recommendation-note" class="note">Matches the cavity area with the selected stock shape and may require a custom size.</p>
       </section>
       <section class="control-group" aria-labelledby="group-2">
         <h3 id="group-2">Flash estimate</h3>
@@ -384,6 +388,16 @@
 
     return s * t;
 
+  }
+
+  function recommendedStockWidth(area, shape) {
+    if (shape === "square") return Math.sqrt(area);
+    if (shape === "round") return Math.sqrt(4 * area / PI);
+    return area / num("thick");
+  }
+
+  function canRecommend(width) {
+    return Number.isFinite(width) && width >= Number($("size").min);
   }
 
   // STANDARD STOCK CATALOG
@@ -796,7 +810,11 @@
       shape === "flat" ? "grid" : "none";
 
     const A = cavityArea();
-    const B = stockArea();
+    const measuredStockArea = stockArea();
+    // Equivalent widths can introduce a few floating-point rounding bits.
+    const roundingTolerance = 8 * Number.EPSILON * Math.max(A, measuredStockArea);
+    const B = Math.abs(measuredStockArea - A) <= roundingTolerance ? A : measuredStockArea;
+    $("recommend-stock").disabled = !canRecommend(recommendedStockWidth(A, shape));
 
     const flash = Math.max(num("flash"), 0.0001);
 
@@ -815,10 +833,10 @@
       A.toFixed(4) + " in²";
 
     $("square").textContent =
-      Math.sqrt(A).toFixed(4) + '"';
+      recommendedStockWidth(A, "square").toFixed(4) + '"';
 
     $("round").textContent =
-      Math.sqrt(4 * A / PI).toFixed(4) + '"';
+      recommendedStockWidth(A, "round").toFixed(4) + '"';
 
     $("difference").textContent =
       (difference >= 0 ? "+" : "") +
@@ -982,6 +1000,14 @@
 
   $("profile").addEventListener("change", update);
   $("stock").addEventListener("change", update);
+
+  $("recommend-stock").addEventListener("click", () => {
+    const width = recommendedStockWidth(cavityArea(), $("stock").value);
+    if (!canRecommend(width)) return;
+    $("size").value = width;
+    $("sizeRange").value = width;
+    update(true);
+  });
 
   const filters = document.querySelectorAll("[data-kind]");
 

@@ -243,6 +243,9 @@ footer { padding-block: 22px; background: var(--color-white); border-top: 3px so
 }
 .field :focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
 
+.stock-recommendation { margin-top: 12px; }
+.stock-recommendation + .note { margin-top: 4px; }
+
 .shortlist .aht-toolbar { margin: 12px 0; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: .8125rem; }
