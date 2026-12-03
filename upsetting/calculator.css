@@ -89,8 +89,7 @@
 .upset-page .up-workspace {
   border:1px solid #374239;
   border-radius: 26px 26px 0 0;
-  background: var(--color-white);
-}
+  background: var(--color-white);box-shadow:0 3px 12px rgba(55,66,57,.10);}
 .upset-page .up-visual-heading { padding: var(--space-6); }
 .upset-page .up-visual-heading p {
   margin: 0 0 6px;

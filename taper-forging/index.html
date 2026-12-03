@@ -10,7 +10,7 @@
 .pair input[type=range]:focus-visible{outline:2px solid #505950;outline-offset:3px}.pair input[type=number]{width:73px;min-width:0;padding:6px 5px;border:1px solid #C4D5C8;background:#fff;border-radius:4px;text-align:right;font-size:13px}.field select{width:100%;padding:7px 8px;border:1px solid #C4D5C8;border-radius:4px;background:white;font-size:13px;color:#343437}.control-footer{font-size:12px;color:#343437;margin:14px 0 0}footer{background:#fff;border-top:3px solid #697C32;padding:22px 25px;color:#343437;font-size:12px}.foot-inner{max-width:1164px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer a{color:#343437;text-decoration:none} @media(max-width:1050px){.readouts{grid-template-columns:repeat(3,minmax(0,1fr))}.readout:nth-child(3){border-right:0}.readout:nth-child(-n+3){border-bottom:1px solid #D1E0D5}.control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){.tabbar{padding:0 7px}.tab{padding:14px 16px;font-size:13px}.view-actions{display:none}.twod-grid{grid-template-columns:1fr}.view2d.cross{grid-column:auto}.view2d{border-top:1px solid #CED2CA;padding:14px 14px 8px}.view2d:first-child{border-top:0}.view2d svg{height:145px}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.readout:nth-child(3){border-right:1px solid #D1E0D5}.readout:nth-child(even){border-right:0}.readout:nth-child(-n+4){border-bottom:1px solid #D1E0D5}.control-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.controls{padding:18px 15px}.three-pane{height:370px}.orbit-help{max-width:65%;font-size:11px}.readout{padding:12px}}@media(max-width:410px){.control-grid{grid-template-columns:1fr}.readout strong{font-size:17px}.workspace,.controls{border-radius:19px 19px 0 0}}
 
 /* Tabbed Studio V2.1: one connected instrument surface; Nazel curvature reserved for outer shell. */
-.studio-shell{border:1px solid #374239;border-radius:20px 20px 0 0;overflow:hidden;background:#FFFFFF}
+.studio-shell{border:1px solid #374239;border-radius:20px 20px 0 0;overflow:hidden;background:#FFFFFF;box-shadow:0 3px 12px rgba(55,66,57,.10);}
 .workspace{border:0;border-radius:0;overflow:visible;background:#FFFFFF}
 .tabbar{position:relative;display:flex;align-items:stretch;gap:0;padding:0;background:#EDF2EE;border-bottom:0;min-height:67px}
 .tab{position:relative;display:flex;align-items:center;justify-content:center;padding:12px 24px 15px;border:1px solid transparent;border-bottom:0;border-radius:13px 13px 0 0;margin:0;background:transparent;color:#343437;font-size:14px;font-weight:750;letter-spacing:.005em;transition:color .15s,background-color .15s}
@@ -27,7 +27,7 @@
 .readouts{border-top:3px solid #697C32}
 .readout.primary{background:#F0F5D4}
 @media(max-width:680px){.tabbar{padding:0;min-height:58px}.tab{padding:11px 19px 13px;font-size:13px}.controls{padding:20px 16px 22px}}
-@media(max-width:410px){.studio-shell{border-radius:20px 20px 0 0}.workspace,.controls{border-radius:0}}
+@media(max-width:410px){.studio-shell{border-radius:20px 20px 0 0;box-shadow:0 3px 12px rgba(55,66,57,.10);}.workspace,.controls{border-radius:0}}
 
 /* V2.8 — one continuous, vertically aligned orthographic drawing row. */
 .twod-grid{display:grid;grid-template-columns:minmax(135px,1fr) minmax(0,3.4fr) minmax(135px,1fr);gap:0;background:#FFFFFF;align-items:stretch}

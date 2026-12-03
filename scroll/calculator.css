@@ -55,7 +55,7 @@
 .scroll-page .intro { max-width: none; margin: 11px 0 24px; font-size: 14px; }
 .ah-shell.scroll-page .studio-shell h2, .ah-shell.scroll-page dialog h2 { font-size: 20px; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
 
-.scroll-page .studio-shell { border:1px solid #374239; border-radius: 20px 20px 0 0; background: var(--color-white); }
+.scroll-page .studio-shell { border:1px solid #374239; border-radius: 20px 20px 0 0; background: var(--color-white);box-shadow:0 3px 12px rgba(55,66,57,.10);}
 .scroll-page .visualization-heading, .scroll-page .controls-head {
   display: flex;
   flex-wrap: wrap;

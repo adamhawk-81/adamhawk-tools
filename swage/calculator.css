@@ -65,8 +65,7 @@ footer { padding-block: 22px; background: var(--color-white); border-top: 3px so
   --inset: 24px;
   background: var(--color-white);
   border:1px solid #374239;
-  border-radius: 20px 20px 0 0;
-}
+  border-radius: 20px 20px 0 0;box-shadow:0 3px 12px rgba(55,66,57,.10);}
 .visualization-heading { padding: var(--inset); }
 .visualization-heading p {
   margin: 0 0 6px;
@@ -263,7 +262,7 @@ tbody tr.selected { background: #f0f5d4; }
   .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
 }
 @media (max-width: 620px) {
-  .studio-shell { --inset: 16px; }
+  .studio-shell { --inset: 16px;box-shadow:0 3px 12px rgba(55,66,57,.10);}
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metric:nth-child(odd) { border-left: 0; }
   .metric:nth-child(n+3) { border-top: 1px solid var(--divider); }

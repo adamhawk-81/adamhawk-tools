@@ -10,3 +10,7 @@ Adam approved this hierarchy after reviewing the Steel Table Designer and compar
 - Header/footer rules, button borders, input borders, focus outlines, drawing strokes, and geometry colors follow their own component specifications.
 
 Use this hierarchy for new work and revisions to existing pages. The migration authorized on December 3 covers current local pages and existing GitHub Pages routes. Archive snapshots remain historical references.
+
+## Outer-panel shadow — approved December 3, 2026
+
+Adam approved the Steel Table outer-frame shadow trial as a shared rule. Apply box-shadow: 0 3px 12px rgba(55,66,57,.10) to the outermost independent panel or connected workspace, together with its 1px #374239 border. Nested viewer windows, tabs, disclosures and internal frames stay flat. Apply the shadow once per outer panel and avoid stacking it on its children. Button shadows continue to follow the button rulebook. This supersedes earlier flat outer-panel treatments.

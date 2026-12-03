@@ -82,8 +82,8 @@
     .design-feature .tool-art { aspect-ratio: auto; height: 100%; min-height: 265px; border-right: 1px solid var(--line); border-bottom: 0; }
     .design-feature .tool-body { padding: 26px; }
     .design-caption { display: flex; justify-content: space-between; gap: 15px; max-width: 760px; padding: 13px 2px 0; color: var(--ink-soft); font-size: 11px; font-weight: 750; letter-spacing: .035em; }
-    .tool-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--olive-deep); border-radius: 13px 13px 3px 3px; background: var(--white); box-shadow: 0 2px 0 rgba(0,0,0,.08); transition: transform .24s, box-shadow .24s; }
-    .tool-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .tool-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--olive-deep); border-radius: 13px 13px 3px 3px; background: var(--white); box-shadow:0 3px 12px rgba(55,66,57,.10); transition: transform .24s, box-shadow .24s; }
+    .tool-card:hover { transform: translateY(-4px); box-shadow:0 3px 12px rgba(55,66,57,.10); }
     .tool-art { aspect-ratio: 2.5; flex: none; position: relative; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); background-color: #fff; background-image: linear-gradient(rgba(104,121,64,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(104,121,64,.1) 1px, transparent 1px); background-size: 20px 20px; }
     .tool-art svg { width: 100%; height: 100%; color: var(--olive); }
     .tool-body { padding: 17px 18px 18px; display: flex; flex: 1; flex-direction: column; }
@@ -105,7 +105,7 @@
     .process-band h2 em { color: var(--salmon); font-style: normal; }
     .process-copy { color: #d4dbd0; font-size: 16px; }
     .process-copy p { margin: 0 0 16px; }
-    .process-steps { display: grid; grid-template-columns: repeat(4,1fr); margin-top: 28px; border: 1px solid #75816e; }
+    .process-steps { display: grid; grid-template-columns: repeat(4,1fr); margin-top: 28px; border: 1px solid #75816e;box-shadow:0 3px 12px rgba(55,66,57,.10);}
     .process-step { min-height: 100px; padding: 14px; border-right: 1px solid #75816e; }
     .process-step:last-child { border-right: 0; }
     .process-step b { display: block; color: var(--acid); font-size: 10px; letter-spacing: .14em; }
@@ -147,7 +147,7 @@
     .progress-card h3 { margin: 12px 0 5px; font-size: 17px; line-height: 1.15; letter-spacing: -.03em; }
     .progress-card p { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
     .roadmap { gap: 12px; }
-    .roadmap article { flex: 0 0 calc((100% - 48px) / 4.5); min-height: 176px; padding: 0; overflow: hidden; border: 1px solid #B9C7B9; background: #fff; scroll-snap-align: start; scroll-snap-stop: always; }
+    .roadmap article { flex: 0 0 calc((100% - 48px) / 4.5); min-height: 176px; padding: 0; overflow: hidden; border: 1px solid #B9C7B9; background: #fff; scroll-snap-align: start; scroll-snap-stop: always;box-shadow:0 3px 12px rgba(55,66,57,.10);}
     .planned-top { height: clamp(62px, 5.17vw, 75px); flex: 0 0 clamp(62px, 5.17vw, 75px); display: flex; align-items: center; padding: clamp(12px, 1.4vw, 28px) clamp(17px, 1.4vw, 21px); gap: clamp(12px, 1vw, 21px); color: #A4D0AF; background-color: #FFFFFF; background-image: linear-gradient(rgba(168,229,185,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(168,229,185,.22) 1px, transparent 1px); background-size: 20px 20px; }
     .planned-top svg { width: clamp(45px, 3.7vw, 76px); height: clamp(38px, 3.1vw, 64px); flex: none; fill: none; stroke: #343437; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .planned-top span { font-size: clamp(10px, .8vw, 16px); letter-spacing: .12em; font-weight: 700; text-transform: uppercase; }
@@ -179,7 +179,7 @@
     }
     @media (max-width: 900px) {
       .progress-card { flex-basis: max(270px, calc((100% - 32px) / 2.5)); }
-      .roadmap article { flex-basis: calc((100% - 32px) / 2.5); }
+      .roadmap article { flex-basis: calc((100% - 32px) / 2.5);box-shadow:0 3px 12px rgba(55,66,57,.10);}
       .hero-grid, .process-grid { grid-template-columns: 1fr; }
       .hero { min-height: auto; padding: 72px 0 60px; }
       .hero-art { min-height: 350px; }
@@ -219,7 +219,7 @@
       .carousel-track { gap: 12px; }
       .carousel-track { gap: 12px; padding-bottom: 4px; }
       .progress-card { flex-basis: min(90vw, 430px); }
-      .roadmap article { flex-basis: min(82vw, 370px); }
+      .roadmap article { flex-basis: min(82vw, 370px);box-shadow:0 3px 12px rgba(55,66,57,.10);}
       .roadmap-art { height: 88px; padding-inline: 20px; }
       .roadmap-copy { padding: 16px 19px 19px; }
       .roadmap h3 { font-size: 21px; }
@@ -232,7 +232,7 @@
       .design-feature .tool-art { aspect-ratio: 2.5; height: auto; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
       .design-feature .tool-body { padding: 17px 18px 18px; }
       .design-caption { flex-direction: column; gap: 3px; }
-      .process-steps { grid-template-columns: repeat(2,1fr); }
+      .process-steps { grid-template-columns: repeat(2,1fr);box-shadow:0 3px 12px rgba(55,66,57,.10);}
       .process-step:nth-child(2) { border-right: 0; }
       .process-step:nth-child(-n+2) { border-bottom: 1px solid #75816e; }
       .footer-inner { flex-direction: column; }
