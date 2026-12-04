@@ -1,0 +1,25 @@
+/* Opt in on a tool's body. Shared sizing takes precedence over legacy field dimensions. */
+.ah-compact-fields :is(select, input[type="number"], input[type="text"]) {
+  box-sizing: border-box;
+  block-size: var(--field-height, 24px) !important;
+  min-block-size: var(--field-height, 24px) !important;
+  max-inline-size: 100%;
+  padding: 2px 6px;
+  border: 1px solid #B9C7B9;
+  border-radius: var(--field-radius, 4px);
+  background: #FFF;
+  color: #343437;
+  font: 400 var(--field-text-size, 13px)/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.ah-compact-fields input[type="number"] {
+  inline-size: var(--numeric-field-width, var(--field-width, 60px)) !important;
+  min-inline-size: 0;
+  appearance: textfield;
+  font-variant-numeric: tabular-nums;
+}
+.ah-compact-fields input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+}
+.ah-compact-fields input:invalid {
+  border-color: #A33B32;
+}
