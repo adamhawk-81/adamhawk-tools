@@ -78,6 +78,9 @@
     .start-link span:last-child { font-size: 25px; }
     .tool-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
     .tool-grid.design-feature { grid-template-columns: minmax(0, 760px); }
+    @media (min-width: 1180px) {
+      .tool-grid.design-feature { grid-template-columns: repeat(2, minmax(0, 760px)); }
+    }
     .design-feature .tool-card { min-height: 265px; display: grid; grid-template-columns: .78fr 1.22fr; }
     .design-feature .tool-art { aspect-ratio: auto; height: 100%; min-height: 265px; border-right: 1px solid var(--line); border-bottom: 0; }
     .design-feature .tool-body { padding: 26px; }
@@ -325,8 +328,28 @@
 </svg></div>
             <div class="tool-body"><div class="card-meta"><span>Steel fabrication</span><span class="status private">Private beta</span></div><h3>Steel Table Designer</h3><p>Explore welded steel table dimensions, tubing layouts, frame details, and material requirements for fabrication.</p><div class="card-action"><a href="https://shy-pine-0149.adam-a66.workers.dev/">Open Designer ↗</a></div></div>
           </article>
+          <article class="tool-card reveal">
+            <div class="tool-art"><svg viewBox="0 0 360 155" role="img" aria-label="Flat side elevation of laser carving an organic relief into a solid block" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#697C32" stroke-linecap="round" stroke-linejoin="round">
+<!-- Single flat side elevation: rectangular stock and sculpted top edge -->
+<path d="M73 98 H120 C133 98 140 93 147 81 C154 68 160 64 169 65 C180 66 182 84 194 89 C204 94 213 80 226 79 C241 77 248 92 260 98 H289 V131 H73 Z" fill="#697C32" fill-opacity="0.13" stroke-width="2.5"/>
+<!-- The uncut stock top is shown as a fine horizontal datum -->
+<path d="M73 98 H289" fill="none" stroke-width="1" stroke-dasharray="4 6" stroke-opacity=".35"/>
+<!-- Minimal vertical laser head, orthographic outline -->
+<path d="M157 17 H185 V34 H180 V44 H162 V34 H157 Z" fill="#697C32" fill-opacity="0.15" stroke-width="2.2"/>
+<path d="M166 44 L171 51 L176 44" fill="none" stroke-width="1.8"/>
+<path d="M171 51 V65" fill="none" stroke-width="1.6" stroke-dasharray="3 4"/>
+</g>
+</svg></div>
+            <div class="tool-body">
+              <div class="card-meta"><span>Laser engraving</span><span class="status private">Private beta</span></div>
+              <h3>3D Laser Designer</h3>
+              <p>Design logo punches, rounded vector reliefs, and image reliefs for 3D laser engraving.</p>
+              <div class="card-action"><a href="https://3d-laser-designer.pages.dev/">Open Designer ↗</a></div>
+            </div>
+          </article>
         </div>
-        <div class="design-caption reveal"><span>Currently available as an invitation-only private beta.</span><span>More design environments are in progress ↓</span></div>
+        <div class="design-caption reveal"><span>Both designers are available by invitation during private beta.</span><span>More design environments are in progress ↓</span></div>
       </div>
     </section>
 
@@ -376,18 +399,7 @@
         </div>
         <div class="carousel-rule" aria-hidden="true"></div>
         <div class="progress-grid carousel-track" id="progress-track" tabindex="0" aria-label="Projects taking shape">
-          <article class="progress-card reveal"><div class="progress-art"><svg viewBox="0 0 360 155" role="img" aria-label="Flat side elevation of laser carving an organic relief into a solid block" xmlns="http://www.w3.org/2000/svg">
-<g stroke="#697C32" stroke-linecap="round" stroke-linejoin="round">
-<!-- Single flat side elevation: rectangular stock and sculpted top edge -->
-<path d="M73 98 H120 C133 98 140 93 147 81 C154 68 160 64 169 65 C180 66 182 84 194 89 C204 94 213 80 226 79 C241 77 248 92 260 98 H289 V131 H73 Z" fill="#697C32" fill-opacity="0.13" stroke-width="2.5"/>
-<!-- The uncut stock top is shown as a fine horizontal datum -->
-<path d="M73 98 H289" fill="none" stroke-width="1" stroke-dasharray="4 6" stroke-opacity=".35"/>
-<!-- Minimal vertical laser head, orthographic outline -->
-<path d="M157 17 H185 V34 H180 V44 H162 V34 H157 Z" fill="#697C32" fill-opacity="0.15" stroke-width="2.2"/>
-<path d="M166 44 L171 51 L176 44" fill="none" stroke-width="1.8"/>
-<path d="M171 51 V65" fill="none" stroke-width="1.6" stroke-dasharray="3 4"/>
-</g>
-</svg></div><div class="progress-body"><span class="status progress">In progress</span><h3>3D Laser Designer</h3><p>Laser engraving and relief design.</p></div></article>
+
           <article class="progress-card reveal delay-1"><div class="progress-art"><svg aria-label="Green tessellated pattern" role="img" viewbox="0 0 360 155"><defs><pattern height="45" id="hex" patternunits="userSpaceOnUse" width="52"><path d="M13 0L39 0 52 22.5 39 45 13 45 0 22.5Z" fill="none" stroke="#697C32" stroke-width="2"></path><path d="M13 0L26 22.5 0 22.5 M39 0L26 22.5 52 22.5 M26 22.5L13 45 M26 22.5L39 45" fill="none" stroke="#697C32" stroke-opacity=".5" stroke-width="1"></path></pattern></defs><rect fill="url(#hex)" height="155" width="360"></rect><rect fill="#697C32" fill-opacity=".14" height="155" opacity=".08" width="360"></rect></svg></div><div class="progress-body"><span class="status progress">In progress</span><h3>Tessellation Die Designer</h3><p>Repeating low-relief patterns for forging dies.</p></div></article>
           <article class="progress-card reveal delay-2"><div class="progress-art"><svg aria-hidden="true" viewbox="0 0 360 155"><g fill="none" stroke="#697C32" stroke-width="2" transform="translate(180 78)"><path d="M-105 0L-65-45 0-45 0 0 -65 45Z M0-45L65-45 105 0 65 45 0 0Z M0 0L0 45"></path><path d="M-65-45L-65 45 M65-45L65 45 M-105 0H105" stroke="#697C32" stroke-opacity=".5"></path><circle fill="#697C32" fill-opacity="0.18" r="18"></circle></g></svg></div><div class="progress-body"><span class="status progress">In progress</span><h3>Tessellation Pattern Studio</h3><p>Repeating geometry and custom tile patterns.</p></div></article>
           <article class="progress-card reveal"><div class="progress-art"><svg aria-label="Symmetrical revolved form, one half solid green and the other outlined" viewbox="0 0 360 155" xmlns="http://www.w3.org/2000/svg"><path d="M180 19V137" fill="none" stroke="#697C32" stroke-opacity=".5" stroke-dasharray="4 4" stroke-width="1"></path><path d="M180 31 H151 Q145 31 147 40 L153 50 Q158 59 149 69 Q139 80 147 91 Q153 101 149 114 L180 114 Z" fill="#697C32" fill-opacity="0.18" stroke="#697C32" stroke-opacity=".5" stroke-width="1.8"></path><path d="M180 31 H209 Q215 31 213 40 L207 50 Q202 59 211 69 Q221 80 213 91 Q207 101 211 114 L180 114" fill="#697C32" fill-opacity="0.09" stroke="#697C32" stroke-opacity=".5" stroke-width="1.8"></path><path d="M180 31 H209" fill="none" stroke="#697C32" stroke-opacity=".5" stroke-width=".8"></path><path d="M180 50 H207" fill="none" stroke="#697C32" stroke-opacity=".5" stroke-width=".8"></path><path d="M180 69 H211" fill="none" stroke="#697C32" stroke-opacity=".5" stroke-width=".8"></path><path d="M180 91 H213" fill="none" stroke="#697C32" stroke-opacity=".5" stroke-width=".8"></path><path d="M180 114 H211" fill="none" stroke="#697C32" stroke-opacity=".5" stroke-width=".8"></path></svg></div><div class="progress-body"><span class="status progress">In progress</span><h3>Revolved Form &amp; Die Designer</h3><p>Radial profiles and complementary die geometry.</p></div></article>
