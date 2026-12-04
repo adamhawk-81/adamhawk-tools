@@ -180,34 +180,18 @@ footer { padding-block: 22px; background: var(--color-white); border-top: 3px so
 .control-grid > .field { display: grid; grid-template-rows: 1fr auto; }
 .field label { display: block; margin-bottom: var(--space-2); font-size: var(--meta-size); font-weight: 700; line-height: var(--line-label); }
 .input-pair { display: flex; align-items: center; gap: 9px; }
-.field select, .field input[type="number"] {
-  min-height: var(--target);
-  padding: 6px;
-  border: 1px solid var(--frame);
-  border-radius: 4px;
-  background: var(--color-white);
-  color: inherit;
-  font: inherit;
-  font-size: .8125rem;
-}
+.field select, .field input[type="number"] { box-sizing:border-box;width:60px;height:24px;min-height:24px;padding:2px 6px;border:1px solid #B9C7B9;border-radius:4px;background:#FFFFFF;color:#343437;text-align:right;flex:0 0 60px; }
 .field select {
   appearance: none;
   width: 100%;
   padding-inline-end: var(--space-8);
   background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23354239' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat;
 }
-.number-field { position: relative; flex: 0 0 73px; min-width: 0; }
+.number-field { display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0; }
 .field input[type="number"] { width: 100%; padding-inline: 4px 16px; text-align: right; }
 .field input[type="number"]::-webkit-inner-spin-button { appearance: none; margin: 0; }
 .field input[type="number"] { appearance: textfield; }
-.number-field > span {
-  position: absolute;
-  inset-inline-end: 4px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: var(--meta-size);
-  pointer-events: none;
-}
+.number-field > span { font-size:var(--meta-size);pointer-events:none; }
 .slider-rail { position: relative; flex: 1; min-width: 0; height: var(--target); }
 .slider-track { position: absolute; inset: 21px 4.5px auto; height: 2px; border-radius: 999px; background: #cfd3cb; overflow: hidden; pointer-events: none; }
 .slider-fill { display: block; height: 100%; background: var(--olive); }

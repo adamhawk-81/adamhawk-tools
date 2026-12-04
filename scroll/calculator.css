@@ -165,7 +165,7 @@
 .scroll-page .pair { display: flex; align-items: center; gap: 10px; }
 .scroll-page .field input, .scroll-page .field select { min-height: var(--target); color: inherit; font: inherit; font-size: 13px; }
 .scroll-page .field input[type=number], .scroll-page .field select { min-width: 0; padding: 6px 8px; border: 1px solid #C4D5C8; border-radius: 4px; background: var(--color-white); }
-.scroll-page .field input[type=number] { width: 76px; text-align: right; }
+.scroll-page .field input[type=number] { box-sizing:border-box;width:60px;height:24px;min-height:24px;padding:2px 6px;border:1px solid #B9C7B9;border-radius:4px;background:#FFFFFF;color:#343437;text-align:right;flex:0 0 60px; }
 .scroll-page .field select { width: 100%; }
 .scroll-page .note { max-width: none; margin: 14px 0 0; font-size: 12px; }
 .scroll-page .hidden { display: none; }
@@ -233,3 +233,5 @@
   .scroll-page .controls-layout { display: block; }
   .scroll-page .viewport, .scroll-page .results, .scroll-page .control-group { break-inside: avoid; }
 }
+
+.scroll-page .slider-number{display:inline-flex;align-items:center;gap:6px;font-size:13px;flex:none}

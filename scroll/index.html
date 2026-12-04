@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../design-system/styles/components.css">
     <link rel="stylesheet" href="../design-system/styles/calculator-notice.css">
     <link rel="stylesheet" href="../design-system/styles/buttons.css">
-    <link rel="stylesheet" href="calculator.css?v=outer-shadow-dec03">
+    <link rel="stylesheet" href="calculator.css?v=compact-slider-fields-dec03">
     <link rel="stylesheet" href="../design-system/styles/navigation.css">
   </head>
   <body class="ah-shell scroll-page">
@@ -128,7 +128,7 @@
                         <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
                         <input id="sc-stock-r" type="range" min=".25" max="3" step=".05" value="1" aria-labelledby="sc-stock-label" data-unit="inches">
                       </span>
-                      <input id="sc-stock" type="number" min=".001" step=".05" value="1">
+                      <span class="slider-number"><input id="sc-stock" type="number" min=".001" step=".05" value="1"><span aria-hidden="true">in</span></span>
                     </div>
                   </div>
                   <div class="field">
@@ -138,7 +138,7 @@
                         <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
                         <input id="sc-tip-r" type="range" min="0" max="2" step=".025" value=".25" aria-labelledby="sc-tip-label" data-unit="inches">
                       </span>
-                      <input id="sc-tip" type="number" min="0" step=".025" value=".25">
+                      <span class="slider-number"><input id="sc-tip" type="number" min="0" step=".025" value=".25"><span aria-hidden="true">in</span></span>
                     </div>
                   </div>
                   <div class="field">
@@ -148,7 +148,7 @@
                         <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
                         <input id="sc-loss-r" type="range" min="0" max="20" step="1" value="5" aria-labelledby="sc-loss-label" data-unit="percent">
                       </span>
-                      <input id="sc-loss" type="number" min="0" step="1" value="5">
+                      <span class="slider-number"><input id="sc-loss" type="number" min="0" step="1" value="5"><span aria-hidden="true">%</span></span>
                     </div>
                   </div>
                   <div class="field">
@@ -170,7 +170,7 @@
                         <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
                         <input id="sc-turns-r" type="range" min=".25" max="4" step=".05" value="1.75" aria-labelledby="sc-turns-label" data-unit="turns">
                       </span>
-                      <input id="sc-turns" type="number" min=".01" step=".05" value="1.75">
+                      <span class="slider-number"><input id="sc-turns" type="number" min=".01" step=".05" value="1.75"><span aria-hidden="true">turns</span></span>
                     </div>
                   </div>
                   <div class="field">
@@ -180,7 +180,7 @@
                         <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
                         <input id="sc-radius-r" type="range" min=".1" max="4" step=".05" value=".4" aria-labelledby="sc-radius-label" data-unit="inches">
                       </span>
-                      <input id="sc-radius" type="number" min=".001" step=".05" value=".4">
+                      <span class="slider-number"><input id="sc-radius" type="number" min=".001" step=".05" value=".4"><span aria-hidden="true">in</span></span>
                     </div>
                   </div>
                   <div class="field">
@@ -197,7 +197,7 @@
                         <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
                         <input id="sc-target-r" type="range" min=".5" max="30" step=".05" value="5.5" aria-labelledby="sc-target-label" data-unit="inches">
                       </span>
-                      <input id="sc-target" type="number" min=".001" step=".05" value="5.5">
+                      <span class="slider-number"><input id="sc-target" type="number" min=".001" step=".05" value="5.5"><span aria-hidden="true">in</span></span>
                     </div>
                   </div>
                   <div id="sc-pitch-row" class="field hidden">
@@ -207,7 +207,7 @@
                         <span class="slider-track" aria-hidden="true"><span class="slider-fill"></span></span>
                         <input id="sc-spacing-r" type="range" min=".01" max="8" step=".05" value="1" aria-labelledby="sc-spacing-label" data-unit="inches">
                       </span>
-                      <input id="sc-spacing" type="number" min=".001" step=".05" value="1">
+                      <span class="slider-number"><input id="sc-spacing" type="number" min=".001" step=".05" value="1"><span aria-hidden="true">in</span></span>
                     </div>
                   </div>
                 </div>
