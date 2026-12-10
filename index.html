@@ -79,7 +79,8 @@
     .tool-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
     .tool-grid.design-feature { grid-template-columns: minmax(0, 760px); }
     @media (min-width: 1180px) {
-      .tool-grid.design-feature { grid-template-columns: repeat(2, minmax(0, 760px)); }
+      .tool-grid.design-feature { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .design-feature .card-meta { flex-wrap: wrap; }
     }
     .design-feature .tool-card { min-height: 265px; display: grid; grid-template-columns: .78fr 1.22fr; }
     .design-feature .tool-art { aspect-ratio: auto; height: 100%; min-height: 265px; border-right: 1px solid var(--line); border-bottom: 0; }
@@ -352,11 +353,11 @@
               <div class="card-action"><a href="https://3d-laser-designer.pages.dev/">Open Designer ↗</a></div>
             </div>
           </article>
-        </div>
-        <div class="design-caption reveal"><span>Both designers are available by invitation during private beta.</span><span>More design environments are in progress ↓</span><article class="tool-card reveal"><div class="tool-art"><svg aria-label="Green tessellated pattern" role="img" viewbox="0 0 360 155"><defs><pattern height="45" id="hex" patternunits="userSpaceOnUse" width="52"><path d="M13 0L39 0 52 22.5 39 45 13 45 0 22.5Z" fill="none" stroke="#697C32" stroke-width="2"></path><path d="M13 0L26 22.5 0 22.5 M39 0L26 22.5 52 22.5 M26 22.5L13 45 M26 22.5L39 45" fill="none" stroke="#697C32" stroke-opacity=".5" stroke-width="1"></path></pattern></defs><rect fill="url(#hex)" height="155" width="360"></rect><rect fill="#697C32" fill-opacity=".14" height="155" opacity=".08" width="360"></rect></svg></div>
+          <article class="tool-card reveal"><div class="tool-art"><svg aria-label="Green tessellated pattern" role="img" viewbox="0 0 360 155"><defs><pattern height="45" id="hex" patternunits="userSpaceOnUse" width="52"><path d="M13 0L39 0 52 22.5 39 45 13 45 0 22.5Z" fill="none" stroke="#697C32" stroke-width="2"></path><path d="M13 0L26 22.5 0 22.5 M39 0L26 22.5 52 22.5 M26 22.5L13 45 M26 22.5L39 45" fill="none" stroke="#697C32" stroke-opacity=".5" stroke-width="1"></path></pattern></defs><rect fill="url(#hex)" height="155" width="360"></rect><rect fill="#697C32" fill-opacity=".14" height="155" opacity=".08" width="360"></rect></svg></div>
             <div class="tool-body"><div class="card-meta"><span>Forging die design</span><span class="status private">Private beta</span></div><h3>Low-relief Pattern Die Designer</h3><p>Design repeating relief patterns for forging dies, preview ball-end-mill cuts, and export Profile STEP or STL.</p><div class="card-action"><a href="https://pattern-die-designer.pages.dev/">Open Designer ↗</a></div></div>
           </article>
         </div>
+        <div class="design-caption reveal"><span>All three designers are available by invitation during private beta.</span><span>More design environments are in progress ↓</span></div>
       </div>
     </section>
 
