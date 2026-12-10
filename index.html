@@ -77,12 +77,10 @@
     .start-link small { display: block; margin-top: 5px; opacity: .76; font-size: 12px; }
     .start-link span:last-child { font-size: 25px; }
     .tool-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
-    .tool-grid.design-feature { grid-template-columns: minmax(0, 760px); }
-    @media (min-width: 1180px) {
-      .tool-grid.design-feature { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .design-feature .card-meta { flex-wrap: wrap; }
-    }
-    .design-feature .tool-card { min-height: 265px; display: grid; grid-template-columns: .78fr 1.22fr; }
+    .design-carousel-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
+    .design-carousel-intro .section-intro { margin: 0; }
+    .design-feature .tool-card { flex: 0 0 min(100%, 760px); min-height: 265px; display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); scroll-snap-align: start; scroll-snap-stop: always; }
+    .design-feature .card-meta { flex-wrap: wrap; }
     .design-feature .tool-art { aspect-ratio: auto; height: 100%; min-height: 265px; border-right: 1px solid var(--line); border-bottom: 0; }
     .design-feature .tool-body { padding: 26px; }
     .design-caption { display: flex; justify-content: space-between; gap: 15px; max-width: 760px; padding: 13px 0 0; color: var(--ink-soft); font-size: 11px; font-weight: 750; letter-spacing: .035em; }
@@ -181,9 +179,9 @@
     .reveal.delay-2 { transition-delay: .16s; }
     .reveal.delay-3 { transition-delay: .24s; }
     @media (max-width: 1100px) {
-      .tool-grid:not(.design-feature) .tool-art { aspect-ratio: 3.4; }
-      .tool-grid:not(.design-feature) .tool-body { padding-block: 12px; }
-      .tool-grid:not(.design-feature) .card-action { padding-top: 10px; }
+      .tool-grid .tool-art { aspect-ratio: 3.4; }
+      .tool-grid .tool-body { padding-block: 12px; }
+      .tool-grid .card-action { padding-top: 10px; }
     }
     @media (max-width: 900px) {
       .progress-card { flex-basis: max(270px, calc((100% - 32px) / 2.5)); }
@@ -294,8 +292,14 @@
     <section class="section" id="design">
       <div class="wrap">
         <div class="section-head reveal"><h2>Design Tools</h2><p>Interactive geometry, form, and fabrication</p></div>
-        <p class="section-intro reveal">Explore a form, test a layout, or develop a design for the shop.</p>
-        <div class="tool-grid design-feature">
+        <div class="design-carousel-intro reveal">
+          <p class="section-intro">Explore a form, test a layout, or develop a design for the shop.</p>
+          <div class="carousel-controls" role="group" aria-label="Design Tools carousel controls">
+            <button type="button" data-carousel-target="design-track" data-carousel-direction="-1" aria-controls="design-track" aria-label="Scroll design tools left">←</button>
+            <button type="button" data-carousel-target="design-track" data-carousel-direction="1" aria-controls="design-track" aria-label="Scroll design tools right">→</button>
+          </div>
+        </div>
+        <div class="design-feature carousel-track" id="design-track" tabindex="0" aria-label="Design tools, scroll horizontally">
           <article class="tool-card reveal">
             <div class="tool-art"><svg aria-label="Orthographic front and side elevations of a welded square-tube steel table with plate top, four continuous legs, and lower butt-welded rails" role="img" viewbox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
 <g fill="none" stroke="#697C32" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.65">
