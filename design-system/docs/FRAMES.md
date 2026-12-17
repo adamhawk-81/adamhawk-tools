@@ -6,10 +6,13 @@ Adam approved this hierarchy after reviewing the Steel Table Designer and compar
 - Use 1px light grey-green #B9C7B9 outlines on nested panels, viewer windows, internal disclosures, tab strips, inactive tab seams, and internal frame separators.
 - A nested frame stays light even when it encloses a technical drawing. Apply the dark outline only once around each independent panel.
 - Active white tabs connect to the white workspace through an open bottom seam. Keep inactive seams and the rest of the tab strip light grey-green.
-- Preserve approved softly rounded upper corners and square lower corners on outer workspaces. This rule changes frame contrast, not layout or corner geometry.
+- Reserve larger corner radii for the top-left and top-right corners of the topmost panel or workspace. Use a 2px radius on its lower corners.
+- Keep panels below the topmost panel and all nested frames nearly square. Use a subtle 2px radius on all four corners. This includes disclosures and secondary panels.
 - Header/footer rules, button borders, input borders, focus outlines, drawing strokes, and geometry colors follow their own component specifications.
 
 Use this hierarchy for new work and revisions to existing pages. The migration authorized on December 3 covers current local pages and existing GitHub Pages routes. Archive snapshots remain historical references.
+
+These corner rules apply to tool pages. The homepage follows its own [homepage standard](HOMEPAGE.md).
 
 ## Outer-panel shadow — approved December 3, 2026
 

@@ -85,7 +85,7 @@
 }
 .stock-page .dt-workspace {
   border:1px solid #374239;
-  border-radius: 20px 20px 0 0;
+  border-radius: 20px 20px 2px 2px;
   background: var(--color-white);box-shadow:0 3px 12px rgba(55,66,57,.10);}
 .stock-page .dt-visual-heading { padding: var(--space-6); }
 .stock-page .dt-visual-heading p {
@@ -245,6 +245,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0 var(--space-6) var(--space-6);
   border:1px solid #B9C7B9;
+  border-radius: 2px;
+  overflow: hidden;
 }
 .stock-page .dt-view {
   min-width: 0;
@@ -307,7 +309,7 @@
   padding: var(--space-6);
   color: var(--stock-ink);
   border: 1px solid #939B91;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 .stock-page dialog h2 { margin: 0; font-size: var(--panel-size); }
 .stock-page dialog .dt-actions { margin: 0; }

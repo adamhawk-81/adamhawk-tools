@@ -88,7 +88,7 @@
 }
 .upset-page .up-workspace {
   border:1px solid #374239;
-  border-radius: 26px 26px 0 0;
+  border-radius: 26px 26px 2px 2px;
   background: var(--color-white);box-shadow:0 3px 12px rgba(55,66,57,.10);}
 .upset-page .up-visual-heading { padding: var(--space-6); }
 .upset-page .up-visual-heading p {
@@ -260,8 +260,8 @@
   width: min(100% - 2 * var(--up-gutter), 27.5rem);
   padding: var(--space-6);
   color: var(--up-ink);
-  border: 1px solid #939B91;
-  border-radius: 3px;
+  border: 1px solid #B9C7B9;
+  border-radius: 2px;
 }
 .upset-page dialog h2 { margin: 0; font-size: var(--panel-size); font-weight: 700; letter-spacing: normal; }
 .upset-page dialog .up-actions { margin: 0; }
@@ -289,6 +289,7 @@
 .upset-page .up-figure { margin: 0 var(--space-6) var(--space-6); }
 .upset-page .up-preview {
   border:1px solid #B9C7B9;
+  border-radius: 2px;
   background-color: var(--color-white);
   background-image:
     linear-gradient(transparent 24px, rgba(168, 229, 185, .22) 25px),
